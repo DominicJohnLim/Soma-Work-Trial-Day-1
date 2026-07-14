@@ -1,0 +1,126 @@
+=== Stage 8 evaluation ===
+
+OVERALL
+  n_questions            36
+  n_claims               31
+  citation_accuracy      1.000
+  hallucination_rate     0.000
+  abstention_precision   0.273
+  abstention_recall      1.000
+  answer_correctness     0.472
+  support_overlap        0.191
+  conflict_handling      0.000
+  follow_up              1.000
+
+PER TYPE
+[alias]
+  n_questions            2
+  n_claims               5
+  citation_accuracy      1.000
+  hallucination_rate     0.000
+  abstention_precision   n/a
+  abstention_recall      n/a
+  answer_correctness     1.000
+  support_overlap        0.238
+  conflict_handling      n/a
+  follow_up              n/a
+
+[conflict]
+  n_questions            2
+  n_claims               1
+  citation_accuracy      1.000
+  hallucination_rate     0.000
+  abstention_precision   0.000
+  abstention_recall      n/a
+  answer_correctness     0.500
+  support_overlap        0.125
+  conflict_handling      0.000
+  follow_up              n/a
+
+[false_merge]
+  n_questions            2
+  n_claims               7
+  citation_accuracy      1.000
+  hallucination_rate     0.000
+  abstention_precision   n/a
+  abstention_recall      n/a
+  answer_correctness     1.000
+  support_overlap        0.833
+  conflict_handling      n/a
+  follow_up              n/a
+
+[follow_up]
+  n_questions            1
+  n_claims               2
+  citation_accuracy      1.000
+  hallucination_rate     0.000
+  abstention_precision   n/a
+  abstention_recall      n/a
+  answer_correctness     0.000
+  support_overlap        0.333
+  conflict_handling      n/a
+  follow_up              1.000
+
+[multi_hop]
+  n_questions            3
+  n_claims               4
+  citation_accuracy      1.000
+  hallucination_rate     0.000
+  abstention_precision   0.000
+  abstention_recall      n/a
+  answer_correctness     0.000
+  support_overlap        0.000
+  conflict_handling      n/a
+  follow_up              n/a
+
+[simple]
+  n_questions            17
+  n_claims               11
+  citation_accuracy      1.000
+  hallucination_rate     0.000
+  abstention_precision   0.000
+  abstention_recall      n/a
+  answer_correctness     0.353
+  support_overlap        0.147
+  conflict_handling      n/a
+  follow_up              n/a
+
+[temporal]
+  n_questions            3
+  n_claims               1
+  citation_accuracy      1.000
+  hallucination_rate     0.000
+  abstention_precision   0.000
+  abstention_recall      n/a
+  answer_correctness     0.000
+  support_overlap        0.167
+  conflict_handling      n/a
+  follow_up              n/a
+
+[unanswerable]
+  n_questions            6
+  n_claims               0
+  citation_accuracy      n/a
+  hallucination_rate     n/a
+  abstention_precision   1.000
+  abstention_recall      1.000
+  answer_correctness     1.000
+  support_overlap        n/a
+  conflict_handling      n/a
+  follow_up              n/a
+
+ABLATION (verifier ON vs OFF) — the headline result
+  hallucination_rate OFF  0.118
+  hallucination_rate ON   0.000
+  drop (off - on)         0.118
+
+STATISTICAL ANALYSIS (95% Wilson CIs — n is small, treat as directional)
+  citation_accuracy      1.000  95% CI [0.890, 1.000]  (k=31/n=31)
+  hallucination_rate     0.000  95% CI [0.000, 0.110]  (k=0/n=31)
+  abstention_precision   0.273  95% CI [0.132, 0.482]  (k=6/n=22)
+  abstention_recall      1.000  95% CI [0.610, 1.000]  (k=6/n=6)
+  answer_correctness     0.472  95% CI [0.320, 0.630]  (k=17/n=36)
+  verifier ablation — hallucination_rate:
+    OFF   0.118  95% CI [0.055, 0.234]  (k=6/n=51)
+    ON    0.000  95% CI [0.000, 0.110]  (k=0/n=31)
+    delta (off - on)  0.118

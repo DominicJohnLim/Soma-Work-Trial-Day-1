@@ -1,0 +1,9 @@
+COMPANY: Quorum Financial
+
+STAGE: Seed extension
+
+DEAL OWNER: Alex
+
+CEO: Lena Fischer
+
+NEXT STEP: review deck

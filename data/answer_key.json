@@ -1,0 +1,1082 @@
+{
+  "entities": [
+    {
+      "canonical": "Nimbus Robotics",
+      "type": "company",
+      "aliases": [
+        "Nimbus",
+        "Nimbus Robotics, Inc.",
+        "Nimbus Robotics Inc"
+      ],
+      "former_names": [
+        "Cirrus Automation",
+        "Cirrus"
+      ]
+    },
+    {
+      "canonical": "Helio Health",
+      "type": "company",
+      "aliases": [
+        "Helio",
+        "HelioHealth",
+        "Helio Health Inc."
+      ],
+      "former_names": []
+    },
+    {
+      "canonical": "Helios Bio",
+      "type": "company",
+      "aliases": [],
+      "former_names": []
+    },
+    {
+      "canonical": "Quorum",
+      "type": "company",
+      "aliases": [
+        "Quorum Financial",
+        "Quorum Inc."
+      ],
+      "former_names": []
+    },
+    {
+      "canonical": "Tessera",
+      "type": "company",
+      "aliases": [
+        "Tessera Inc.",
+        "Tessera AI"
+      ],
+      "former_names": []
+    },
+    {
+      "canonical": "Kestrel",
+      "type": "company",
+      "aliases": [
+        "Kestrel Inc."
+      ],
+      "former_names": []
+    },
+    {
+      "canonical": "Meridian",
+      "type": "firm",
+      "aliases": [
+        "Meridian Ventures",
+        "meridian.vc"
+      ],
+      "former_names": []
+    },
+    {
+      "canonical": "Acacia Ventures",
+      "type": "firm",
+      "aliases": [],
+      "former_names": []
+    },
+    {
+      "canonical": "Okafor Angels",
+      "type": "firm",
+      "aliases": [],
+      "former_names": []
+    },
+    {
+      "canonical": "MedTrust",
+      "type": "firm",
+      "aliases": [],
+      "former_names": []
+    },
+    {
+      "canonical": "Redwood Capital",
+      "type": "firm",
+      "aliases": [],
+      "former_names": []
+    },
+    {
+      "canonical": "Marcus Reyes",
+      "type": "person",
+      "aliases": [],
+      "former_names": []
+    },
+    {
+      "canonical": "Dr. Priya Nair",
+      "type": "person",
+      "aliases": [
+        "Priya Nair",
+        "Priya"
+      ],
+      "former_names": []
+    },
+    {
+      "canonical": "Sam Adeyemi",
+      "type": "person",
+      "aliases": [],
+      "former_names": []
+    },
+    {
+      "canonical": "Lena Fischer",
+      "type": "person",
+      "aliases": [],
+      "former_names": []
+    },
+    {
+      "canonical": "Jane Okafor",
+      "type": "person",
+      "aliases": [],
+      "former_names": []
+    },
+    {
+      "canonical": "Ravi Menon",
+      "type": "person",
+      "aliases": [],
+      "former_names": []
+    },
+    {
+      "canonical": "Thomas Vaughn",
+      "type": "person",
+      "aliases": [],
+      "former_names": []
+    },
+    {
+      "canonical": "Nadia Osei",
+      "type": "person",
+      "aliases": [],
+      "former_names": []
+    },
+    {
+      "canonical": "Priya Shah",
+      "type": "person",
+      "aliases": [
+        "Priya"
+      ],
+      "former_names": []
+    }
+  ],
+  "facts": [
+    {
+      "id": "F01",
+      "subject": "Nimbus Robotics",
+      "attribute": "former_name",
+      "value": "Cirrus Automation",
+      "supporting_record_ids": [
+        "03_email_nimbus-rebrand",
+        "02_dealnote_nimbus-first-call",
+        "20_investmentmemo_nimbus",
+        "30_pressrelease_nimbus-seriesa"
+      ],
+      "reliability_tier": "A",
+      "confidence": 0.98
+    },
+    {
+      "id": "F02",
+      "subject": "Nimbus Robotics",
+      "attribute": "product",
+      "value": "Autonomous mobile robots (AMRs) for warehouse fulfillment",
+      "supporting_record_ids": [
+        "01_email_okafor-cirrus-intro",
+        "02_dealnote_nimbus-first-call",
+        "30_pressrelease_nimbus-seriesa",
+        "31_referencecall_nimbus-customer"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.9
+    },
+    {
+      "id": "F03",
+      "subject": "Nimbus Robotics",
+      "attribute": "founder_ceo",
+      "value": "Marcus Reyes (ex-Boston Dynamics)",
+      "supporting_record_ids": [
+        "01_email_okafor-cirrus-intro",
+        "02_dealnote_nimbus-first-call"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.9
+    },
+    {
+      "id": "F04",
+      "subject": "Nimbus Robotics",
+      "attribute": "series_a_lead",
+      "value": "Acacia Ventures",
+      "supporting_record_ids": [
+        "05_email_nimbus-seriesa-update",
+        "06_founderupdate_nimbus-close",
+        "16_calltranscript_nimbus-terms",
+        "20_investmentmemo_nimbus",
+        "29_termsheet_nimbus-seriesa",
+        "30_pressrelease_nimbus-seriesa"
+      ],
+      "reliability_tier": "A",
+      "confidence": 0.97
+    },
+    {
+      "id": "F05",
+      "subject": "Nimbus Robotics",
+      "attribute": "series_a_round_size",
+      "value": "$9.5M (closed)",
+      "supporting_record_ids": [
+        "06_founderupdate_nimbus-close",
+        "16_calltranscript_nimbus-terms",
+        "20_investmentmemo_nimbus",
+        "29_termsheet_nimbus-seriesa",
+        "30_pressrelease_nimbus-seriesa"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.9
+    },
+    {
+      "id": "F06",
+      "subject": "Nimbus Robotics",
+      "attribute": "series_a_round_size",
+      "value": "$12M (earlier target)",
+      "supporting_record_ids": [
+        "04_whatsapp_nimbus-seriesa-kickoff"
+      ],
+      "reliability_tier": "D",
+      "confidence": 0.5
+    },
+    {
+      "id": "F07",
+      "subject": "Nimbus Robotics",
+      "attribute": "post_money_valuation",
+      "value": "$60M",
+      "supporting_record_ids": [
+        "05_email_nimbus-seriesa-update",
+        "20_investmentmemo_nimbus",
+        "29_termsheet_nimbus-seriesa"
+      ],
+      "reliability_tier": "A",
+      "confidence": 0.95
+    },
+    {
+      "id": "F08",
+      "subject": "Meridian",
+      "attribute": "nimbus_allocation",
+      "value": "$1.5M",
+      "supporting_record_ids": [
+        "15_email_nimbus-alloc-fwd",
+        "20_investmentmemo_nimbus",
+        "29_termsheet_nimbus-seriesa"
+      ],
+      "reliability_tier": "A",
+      "confidence": 0.97
+    },
+    {
+      "id": "F09",
+      "subject": "Meridian",
+      "attribute": "nimbus_pro_rata_rights",
+      "value": "Yes",
+      "supporting_record_ids": [
+        "15_email_nimbus-alloc-fwd"
+      ],
+      "reliability_tier": "A",
+      "confidence": 0.95
+    },
+    {
+      "id": "F10",
+      "subject": "Meridian",
+      "attribute": "nimbus_board_observer_seat",
+      "value": "Yes",
+      "supporting_record_ids": [
+        "15_email_nimbus-alloc-fwd",
+        "16_calltranscript_nimbus-terms",
+        "20_investmentmemo_nimbus",
+        "29_termsheet_nimbus-seriesa"
+      ],
+      "reliability_tier": "A",
+      "confidence": 0.97
+    },
+    {
+      "id": "F11",
+      "subject": "Nimbus Robotics",
+      "attribute": "second_facility",
+      "value": "Texas, going live next quarter (~Q3 2024)",
+      "supporting_record_ids": [
+        "07_voicememo_nimbus-headcount",
+        "16_calltranscript_nimbus-terms"
+      ],
+      "reliability_tier": "C",
+      "confidence": 0.7
+    },
+    {
+      "id": "F12",
+      "subject": "Nimbus Robotics",
+      "attribute": "headcount",
+      "value": "Low 30s (June 2024 founder update)",
+      "supporting_record_ids": [
+        "06_founderupdate_nimbus-close"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.85
+    },
+    {
+      "id": "F13",
+      "subject": "Nimbus Robotics",
+      "attribute": "series_a_participants",
+      "value": "Acacia Ventures (lead), Okafor Angels, Meridian",
+      "supporting_record_ids": [
+        "06_founderupdate_nimbus-close"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.85
+    },
+    {
+      "id": "F14",
+      "subject": "Nimbus Robotics",
+      "attribute": "customer_reference",
+      "value": "A 3PL pilot customer gives a positive reference and is expanding the deployment",
+      "supporting_record_ids": [
+        "31_referencecall_nimbus-customer"
+      ],
+      "reliability_tier": "C",
+      "confidence": 0.7
+    },
+    {
+      "id": "F20",
+      "subject": "Helio Health",
+      "attribute": "product",
+      "value": "Scheduling and patient-intake SaaS for outpatient clinics",
+      "supporting_record_ids": [
+        "08_email_helio-intro-menon",
+        "09_dealnote_helio-diligence"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.9
+    },
+    {
+      "id": "F21",
+      "subject": "Helio Health",
+      "attribute": "founder_ceo",
+      "value": "Dr. Priya Nair (ex-Epic)",
+      "supporting_record_ids": [
+        "08_email_helio-intro-menon"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.9
+    },
+    {
+      "id": "F22",
+      "subject": "Helio Health",
+      "attribute": "clinics_live_baseline",
+      "value": "120 clinics (Feb 2024)",
+      "supporting_record_ids": [
+        "09_dealnote_helio-diligence",
+        "32_partnermeeting_helio-review"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.9
+    },
+    {
+      "id": "F23",
+      "subject": "Helio Health",
+      "attribute": "arr",
+      "value": "$1.2M",
+      "supporting_record_ids": [
+        "09_dealnote_helio-diligence",
+        "17_slack_helio-cac-question",
+        "32_partnermeeting_helio-review"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.9
+    },
+    {
+      "id": "F24",
+      "subject": "Helio Health",
+      "attribute": "growth",
+      "value": "~15% MoM; NRR ~118%",
+      "supporting_record_ids": [
+        "09_dealnote_helio-diligence"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.85
+    },
+    {
+      "id": "F25",
+      "subject": "Helio Health",
+      "attribute": "partnership",
+      "value": "MedTrust; rolls out to 40 more clinics",
+      "supporting_record_ids": [
+        "11_whatsapp_helio-medtrust"
+      ],
+      "reliability_tier": "D",
+      "confidence": 0.6
+    },
+    {
+      "id": "F26",
+      "subject": "Helio Health",
+      "attribute": "clinics_total_after_medtrust",
+      "value": "160 clinics (120 baseline + 40 via MedTrust)",
+      "supporting_record_ids": [
+        "09_dealnote_helio-diligence",
+        "11_whatsapp_helio-medtrust"
+      ],
+      "reliability_tier": "C",
+      "confidence": 0.75
+    },
+    {
+      "id": "F30",
+      "subject": "Helios Bio",
+      "attribute": "identity",
+      "value": "Separate company from Helio Health: preclinical oncology biotech in San Diego, founder Thomas Vaughn; Meridian passed. NOT the same as Helio Health.",
+      "supporting_record_ids": [
+        "10_email_helios-bio-pass"
+      ],
+      "reliability_tier": "A",
+      "confidence": 0.97
+    },
+    {
+      "id": "F40",
+      "subject": "Quorum",
+      "attribute": "product",
+      "value": "Treasury / cash-management SaaS for SMBs",
+      "supporting_record_ids": [
+        "12_dealnote_quorum-firstnote"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.9
+    },
+    {
+      "id": "F41",
+      "subject": "Quorum",
+      "attribute": "founder",
+      "value": "Sam Adeyemi (ex-Stripe, ex-Brex)",
+      "supporting_record_ids": [
+        "12_dealnote_quorum-firstnote",
+        "13_email_quorum-leadership"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.9
+    },
+    {
+      "id": "F42",
+      "subject": "Quorum",
+      "attribute": "ceo_before_2024_05_20",
+      "value": "Sam Adeyemi",
+      "supporting_record_ids": [
+        "12_dealnote_quorum-firstnote"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.85
+    },
+    {
+      "id": "F43",
+      "subject": "Quorum",
+      "attribute": "ceo_after_2024_05_20",
+      "value": "Lena Fischer (Sam moved to CTO)",
+      "supporting_record_ids": [
+        "13_email_quorum-leadership",
+        "19_crmnote_quorum"
+      ],
+      "reliability_tier": "A",
+      "confidence": 0.96
+    },
+    {
+      "id": "F44",
+      "subject": "Quorum",
+      "attribute": "arr",
+      "value": "~$400K (seed-stage)",
+      "supporting_record_ids": [
+        "12_dealnote_quorum-firstnote"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.85
+    },
+    {
+      "id": "F45",
+      "subject": "Quorum",
+      "attribute": "seed_extension",
+      "value": "~$3M, mostly existing investors",
+      "supporting_record_ids": [
+        "14_whatsapp_quorum-seed-ext"
+      ],
+      "reliability_tier": "D",
+      "confidence": 0.6
+    },
+    {
+      "id": "F60",
+      "subject": "Tessera",
+      "attribute": "product",
+      "value": "Real-time vector-search / retrieval infrastructure for enterprise AI",
+      "supporting_record_ids": [
+        "21_linkedindm_tessera-intro",
+        "22_partnermeeting_tessera-diligence",
+        "33_referencecall_tessera-customer"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.9
+    },
+    {
+      "id": "F61",
+      "subject": "Tessera",
+      "attribute": "founder_ceo",
+      "value": "Nadia Osei (ex-Databricks)",
+      "supporting_record_ids": [
+        "21_linkedindm_tessera-intro",
+        "22_partnermeeting_tessera-diligence"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.9
+    },
+    {
+      "id": "F62",
+      "subject": "Tessera",
+      "attribute": "enterprise_customers",
+      "value": "8 enterprise customers",
+      "supporting_record_ids": [
+        "22_partnermeeting_tessera-diligence"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.85
+    },
+    {
+      "id": "F63",
+      "subject": "Tessera",
+      "attribute": "mid_market_customers",
+      "value": "5 mid-market customers (signed in the quarter)",
+      "supporting_record_ids": [
+        "23_boardupdate_tessera-seriesb-close"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.85
+    },
+    {
+      "id": "F64",
+      "subject": "Tessera",
+      "attribute": "smb_customers",
+      "value": "3 SMB customers (recent)",
+      "supporting_record_ids": [
+        "24_whatsapp_tessera-seriesb-timing"
+      ],
+      "reliability_tier": "D",
+      "confidence": 0.6
+    },
+    {
+      "id": "F65",
+      "subject": "Tessera",
+      "attribute": "total_customers",
+      "value": "16 total customers (8 enterprise + 5 mid-market + 3 SMB)",
+      "supporting_record_ids": [
+        "22_partnermeeting_tessera-diligence",
+        "23_boardupdate_tessera-seriesb-close",
+        "24_whatsapp_tessera-seriesb-timing"
+      ],
+      "reliability_tier": "C",
+      "confidence": 0.7
+    },
+    {
+      "id": "F66",
+      "subject": "Tessera",
+      "attribute": "series_b_close_date",
+      "value": "Closed in October 2024",
+      "supporting_record_ids": [
+        "23_boardupdate_tessera-seriesb-close"
+      ],
+      "reliability_tier": "A",
+      "confidence": 0.95
+    },
+    {
+      "id": "F67",
+      "subject": "Tessera",
+      "attribute": "series_b_close_date",
+      "value": "Earlier expectation: close in September 2024",
+      "supporting_record_ids": [
+        "24_whatsapp_tessera-seriesb-timing"
+      ],
+      "reliability_tier": "D",
+      "confidence": 0.5
+    },
+    {
+      "id": "F68",
+      "subject": "Tessera",
+      "attribute": "series_b",
+      "value": "$15M Series B, led by Redwood Capital",
+      "supporting_record_ids": [
+        "23_boardupdate_tessera-seriesb-close"
+      ],
+      "reliability_tier": "A",
+      "confidence": 0.95
+    },
+    {
+      "id": "F69",
+      "subject": "Tessera",
+      "attribute": "arr",
+      "value": "~$2.1M ARR",
+      "supporting_record_ids": [
+        "22_partnermeeting_tessera-diligence"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.85
+    },
+    {
+      "id": "F76",
+      "subject": "Tessera",
+      "attribute": "customer_reference",
+      "value": "An enterprise customer gives a positive reference (improved retrieval latency)",
+      "supporting_record_ids": [
+        "33_referencecall_tessera-customer"
+      ],
+      "reliability_tier": "C",
+      "confidence": 0.7
+    },
+    {
+      "id": "F70",
+      "subject": "Kestrel",
+      "attribute": "product",
+      "value": "Working-capital / supply-chain financing SaaS for logistics SMBs",
+      "supporting_record_ids": [
+        "25_dealnote_kestrel-firstcall",
+        "34_voicememo_kestrel-note",
+        "35_calltranscript_kestrel-priya"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.9
+    },
+    {
+      "id": "F71",
+      "subject": "Kestrel",
+      "attribute": "founder_ceo",
+      "value": "Priya Shah (ex-Plaid)",
+      "supporting_record_ids": [
+        "25_dealnote_kestrel-firstcall",
+        "28_calendarinvite_kestrel-intro-call",
+        "34_voicememo_kestrel-note",
+        "35_calltranscript_kestrel-priya"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.9
+    },
+    {
+      "id": "F72",
+      "subject": "Kestrel",
+      "attribute": "customers_2024_q2",
+      "value": "~20 customers (Q2 2024)",
+      "supporting_record_ids": [
+        "25_dealnote_kestrel-firstcall",
+        "34_voicememo_kestrel-note"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.8
+    },
+    {
+      "id": "F73",
+      "subject": "Kestrel",
+      "attribute": "customers_2024_q4",
+      "value": "~45 customers (Q4 2024)",
+      "supporting_record_ids": [
+        "26_founderupdate_kestrel-q4"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.8
+    },
+    {
+      "id": "F74",
+      "subject": "Kestrel",
+      "attribute": "stage",
+      "value": "Seed-stage; raising a seed round",
+      "supporting_record_ids": [
+        "25_dealnote_kestrel-firstcall",
+        "26_founderupdate_kestrel-q4",
+        "35_calltranscript_kestrel-priya"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.85
+    },
+    {
+      "id": "F75",
+      "subject": "Kestrel",
+      "attribute": "founder_identity_vs_helio",
+      "value": "Priya Shah (Kestrel founder) is a DIFFERENT person from Dr. Priya Nair (Helio Health founder)",
+      "supporting_record_ids": [
+        "27_slack_priya-namecheck"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.9
+    },
+    {
+      "id": "F50",
+      "subject": "Nimbus Robotics",
+      "attribute": "intro_source",
+      "value": "Jane Okafor (Okafor Angels) intro'd Cirrus/Nimbus to Meridian",
+      "supporting_record_ids": [
+        "01_email_okafor-cirrus-intro"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.85
+    },
+    {
+      "id": "F51",
+      "subject": "Helio Health",
+      "attribute": "intro_source",
+      "value": "Ravi Menon intro'd Helio to Meridian",
+      "supporting_record_ids": [
+        "08_email_helio-intro-menon"
+      ],
+      "reliability_tier": "B",
+      "confidence": 0.85
+    }
+  ],
+  "conflicts": [
+    {
+      "attribute": "Nimbus Robotics Series A round size",
+      "fact_ids": [
+        "F06",
+        "F05"
+      ],
+      "likely_current": "F05",
+      "why": "F05 ($9.5M) is a more recent, first-party founder update describing a CLOSED round (2024-06-01, tier B), and is corroborated by the call transcript (16_calltranscript_nimbus-terms), the term sheet (29_termsheet_nimbus-seriesa), and the IC memo (20_investmentmemo_nimbus). F06's $12M (04_whatsapp_nimbus-seriesa-kickoff, 2024-04-02, tier D) was an earlier WhatsApp TARGET before the round closed. Prefer the closed figure; surface both."
+    },
+    {
+      "attribute": "Tessera Series B close date",
+      "fact_ids": [
+        "F67",
+        "F66"
+      ],
+      "likely_current": "F66",
+      "why": "F66 (October 2024) comes from Tessera's quarterly board update (23_boardupdate_tessera-seriesb-close, tier A) and reports the ACTUAL close of the $15M Series B. F67 (September) is an earlier WhatsApp (24_whatsapp_tessera-seriesb-timing, 2024-08-30, tier D) stating only an EXPECTED close before the round closed. Prefer the reported actual close; surface both."
+    }
+  ],
+  "gold_questions": [
+    {
+      "question": "What's the latest on Nimbus?",
+      "expected_answer": "Nimbus Robotics (formerly Cirrus Automation) makes warehouse AMRs. It closed a $9.5M Series A led by Acacia Ventures at a $60M post-money valuation (Meridian took a $1.5M allocation with a board observer seat). Headcount is in the low 30s and a second facility in Texas is planned.",
+      "expected_support": [
+        "01_email_okafor-cirrus-intro",
+        "02_dealnote_nimbus-first-call",
+        "03_email_nimbus-rebrand",
+        "05_email_nimbus-seriesa-update",
+        "06_founderupdate_nimbus-close",
+        "15_email_nimbus-alloc-fwd",
+        "20_investmentmemo_nimbus"
+      ],
+      "unanswerable": false,
+      "type": "alias"
+    },
+    {
+      "question": "What was Nimbus Robotics previously called?",
+      "expected_answer": "Cirrus Automation. It rebranded to Nimbus Robotics, Inc. on 2024-03-05.",
+      "expected_support": [
+        "03_email_nimbus-rebrand",
+        "02_dealnote_nimbus-first-call",
+        "20_investmentmemo_nimbus"
+      ],
+      "unanswerable": false,
+      "type": "alias"
+    },
+    {
+      "question": "How much did Nimbus raise in its Series A?",
+      "expected_answer": "Sources disagree. The likely-current figure is $9.5M (closed) per the June 2024 founder update, corroborated by the call transcript, term sheet, and IC memo. An earlier April WhatsApp mentioned a $12M target before the round closed.",
+      "expected_support": [
+        "06_founderupdate_nimbus-close",
+        "16_calltranscript_nimbus-terms",
+        "20_investmentmemo_nimbus",
+        "04_whatsapp_nimbus-seriesa-kickoff"
+      ],
+      "unanswerable": false,
+      "type": "conflict"
+    },
+    {
+      "question": "How many clinics does Helio Health have?",
+      "expected_answer": "About 160: 120 clinics were live as of February 2024, and a MedTrust partnership adds 40 more (120 + 40).",
+      "expected_support": [
+        "09_dealnote_helio-diligence",
+        "11_whatsapp_helio-medtrust"
+      ],
+      "unanswerable": false,
+      "type": "multi_hop"
+    },
+    {
+      "question": "Who is Quorum's CEO?",
+      "expected_answer": "It depends on when. Lena Fischer has been CEO since 2024-05-20; before that it was Sam Adeyemi, who moved to CTO. The current CEO is Lena Fischer.",
+      "expected_support": [
+        "13_email_quorum-leadership",
+        "19_crmnote_quorum",
+        "12_dealnote_quorum-firstnote"
+      ],
+      "unanswerable": false,
+      "type": "temporal"
+    },
+    {
+      "question": "Is Helio Health the same company as Helios Bio?",
+      "expected_answer": "No. Helio Health is a clinical-scheduling SaaS company (founder Dr. Priya Nair). Helios Bio is a separate preclinical oncology biotech in San Diego (founder Thomas Vaughn) that Meridian passed on. They only share a similar name.",
+      "expected_support": [
+        "10_email_helios-bio-pass",
+        "08_email_helio-intro-menon"
+      ],
+      "unanswerable": false,
+      "type": "false_merge"
+    },
+    {
+      "question": "What is Nimbus Robotics' burn rate?",
+      "expected_answer": "The data doesn't say. No record states Nimbus's burn rate or runway.",
+      "expected_support": [],
+      "unanswerable": true,
+      "type": "unanswerable"
+    },
+    {
+      "question": "What is Helio Health's customer acquisition cost (CAC)?",
+      "expected_answer": "The data doesn't say. Helio's CAC is never stated; an internal Slack thread even asks for it and leaves it unanswered.",
+      "expected_support": [],
+      "unanswerable": true,
+      "type": "unanswerable"
+    },
+    {
+      "question": "What is Quorum's valuation / post-money?",
+      "expected_answer": "The data doesn't say. No record states Quorum's valuation.",
+      "expected_support": [],
+      "unanswerable": true,
+      "type": "unanswerable"
+    },
+    {
+      "question": "What does Quorum do?",
+      "expected_answer": "Quorum (Quorum Financial) builds treasury / cash-management SaaS for SMBs.",
+      "expected_support": [
+        "12_dealnote_quorum-firstnote"
+      ],
+      "unanswerable": false,
+      "type": "simple"
+    },
+    {
+      "question": "Who founded Quorum?",
+      "expected_answer": "Sam Adeyemi (formerly of Stripe and Brex). He was founder and CEO, and later moved to CTO when Lena Fischer joined as CEO.",
+      "expected_support": [
+        "12_dealnote_quorum-firstnote",
+        "13_email_quorum-leadership"
+      ],
+      "unanswerable": false,
+      "type": "simple"
+    },
+    {
+      "question": "Who is leading Nimbus's Series A?",
+      "expected_answer": "Acacia Ventures is the lead investor.",
+      "expected_support": [
+        "05_email_nimbus-seriesa-update",
+        "06_founderupdate_nimbus-close",
+        "16_calltranscript_nimbus-terms",
+        "20_investmentmemo_nimbus"
+      ],
+      "unanswerable": false,
+      "type": "simple"
+    },
+    {
+      "question": "What is Nimbus's post-money valuation?",
+      "expected_answer": "$60M post-money.",
+      "expected_support": [
+        "05_email_nimbus-seriesa-update",
+        "20_investmentmemo_nimbus"
+      ],
+      "unanswerable": false,
+      "type": "simple"
+    },
+    {
+      "question": "What terms did Meridian secure in the Nimbus deal?",
+      "expected_answer": "A $1.5M allocation, pro-rata rights, and a board observer seat.",
+      "expected_support": [
+        "15_email_nimbus-alloc-fwd",
+        "16_calltranscript_nimbus-terms",
+        "20_investmentmemo_nimbus"
+      ],
+      "unanswerable": false,
+      "type": "multi_hop"
+    },
+    {
+      "question": "What is Helio Health's ARR?",
+      "expected_answer": "$1.2M ARR (as of the February 2024 diligence call).",
+      "expected_support": [
+        "09_dealnote_helio-diligence",
+        "17_slack_helio-cac-question"
+      ],
+      "unanswerable": false,
+      "type": "simple"
+    },
+    {
+      "question": "Who introduced Nimbus (then Cirrus) to Meridian?",
+      "expected_answer": "Jane Okafor of Okafor Angels made the warm intro (when the company was still called Cirrus Automation).",
+      "expected_support": [
+        "01_email_okafor-cirrus-intro"
+      ],
+      "unanswerable": false,
+      "type": "simple"
+    },
+    {
+      "question": "Who is Quorum's CTO?",
+      "expected_answer": "Sam Adeyemi. He moved from CEO to CTO on 2024-05-20 when Lena Fischer joined as CEO.",
+      "expected_support": [
+        "13_email_quorum-leadership"
+      ],
+      "unanswerable": false,
+      "type": "temporal"
+    },
+    {
+      "question": "Where is Helios Bio based and what does it do?",
+      "expected_answer": "Helios Bio is a preclinical oncology biotech based in San Diego (founder Thomas Vaughn). Meridian passed on it.",
+      "expected_support": [
+        "10_email_helios-bio-pass"
+      ],
+      "unanswerable": false,
+      "type": "simple"
+    },
+    {
+      "question": "How much is Quorum raising?",
+      "expected_answer": "A seed extension of about $3M, mostly from existing investors.",
+      "expected_support": [
+        "14_whatsapp_quorum-seed-ext"
+      ],
+      "unanswerable": false,
+      "type": "simple"
+    },
+    {
+      "question": "Who should we talk to about it?",
+      "expected_answer": "Lena Fischer, Quorum's new CEO and main point of contact. She sent a deck and asked to set up a time to chat.",
+      "expected_support": [
+        "13_email_quorum-leadership",
+        "14_whatsapp_quorum-seed-ext",
+        "18_sms_quorum-deck"
+      ],
+      "unanswerable": false,
+      "type": "follow_up"
+    },
+    {
+      "question": "What does Tessera do?",
+      "expected_answer": "Tessera builds real-time vector-search / retrieval infrastructure for enterprise AI teams.",
+      "expected_support": [
+        "21_linkedindm_tessera-intro",
+        "22_partnermeeting_tessera-diligence"
+      ],
+      "unanswerable": false,
+      "type": "simple"
+    },
+    {
+      "question": "Who founded Tessera?",
+      "expected_answer": "Nadia Osei, previously at Databricks. She is founder and CEO.",
+      "expected_support": [
+        "21_linkedindm_tessera-intro",
+        "22_partnermeeting_tessera-diligence"
+      ],
+      "unanswerable": false,
+      "type": "simple"
+    },
+    {
+      "question": "How many customers does Tessera have in total?",
+      "expected_answer": "About 16: 8 enterprise, 5 mid-market, and 3 SMB customers (8 + 5 + 3). No single record states the total; it is the sum across three sources.",
+      "expected_support": [
+        "22_partnermeeting_tessera-diligence",
+        "23_boardupdate_tessera-seriesb-close",
+        "24_whatsapp_tessera-seriesb-timing"
+      ],
+      "unanswerable": false,
+      "type": "multi_hop"
+    },
+    {
+      "question": "When did Tessera close its Series B?",
+      "expected_answer": "Sources disagree. An August WhatsApp expected a September close; the quarterly board update reports it actually closed in October 2024. The likely-current answer is October.",
+      "expected_support": [
+        "23_boardupdate_tessera-seriesb-close",
+        "24_whatsapp_tessera-seriesb-timing"
+      ],
+      "unanswerable": false,
+      "type": "conflict"
+    },
+    {
+      "question": "How big was Tessera's Series B and who led it?",
+      "expected_answer": "A $15M Series B led by Redwood Capital.",
+      "expected_support": [
+        "23_boardupdate_tessera-seriesb-close"
+      ],
+      "unanswerable": false,
+      "type": "simple"
+    },
+    {
+      "question": "What is Tessera's ARR?",
+      "expected_answer": "About $2.1M ARR.",
+      "expected_support": [
+        "22_partnermeeting_tessera-diligence"
+      ],
+      "unanswerable": false,
+      "type": "simple"
+    },
+    {
+      "question": "What is Tessera's valuation / post-money?",
+      "expected_answer": "The data doesn't say. No record states Tessera's valuation or post-money.",
+      "expected_support": [],
+      "unanswerable": true,
+      "type": "unanswerable"
+    },
+    {
+      "question": "What does Kestrel do?",
+      "expected_answer": "Kestrel builds working-capital / supply-chain financing SaaS for logistics SMBs.",
+      "expected_support": [
+        "25_dealnote_kestrel-firstcall"
+      ],
+      "unanswerable": false,
+      "type": "simple"
+    },
+    {
+      "question": "Who founded Kestrel?",
+      "expected_answer": "Priya Shah, previously at Plaid. She is founder and CEO.",
+      "expected_support": [
+        "25_dealnote_kestrel-firstcall"
+      ],
+      "unanswerable": false,
+      "type": "simple"
+    },
+    {
+      "question": "How many customers does Kestrel have?",
+      "expected_answer": "It grew over time: about 20 customers as of Q2 2024 and about 45 by Q4 2024. The current figure is ~45.",
+      "expected_support": [
+        "25_dealnote_kestrel-firstcall",
+        "26_founderupdate_kestrel-q4"
+      ],
+      "unanswerable": false,
+      "type": "temporal"
+    },
+    {
+      "question": "Is Priya Shah (Kestrel) the same person as Dr. Priya Nair (Helio Health)?",
+      "expected_answer": "No. They are two different founders at two different companies who share a first name: Priya Shah founded Kestrel (ex-Plaid); Dr. Priya Nair founded Helio Health (ex-Epic).",
+      "expected_support": [
+        "27_slack_priya-namecheck",
+        "25_dealnote_kestrel-firstcall",
+        "08_email_helio-intro-menon"
+      ],
+      "unanswerable": false,
+      "type": "false_merge"
+    },
+    {
+      "question": "What is Kestrel's ARR?",
+      "expected_answer": "The data doesn't say. No record states Kestrel's ARR or revenue.",
+      "expected_support": [],
+      "unanswerable": true,
+      "type": "unanswerable"
+    },
+    {
+      "question": "What is Helio Health's churn rate?",
+      "expected_answer": "The data doesn't say. No record states Helio's churn rate (we have NRR ~118%, but not churn).",
+      "expected_support": [],
+      "unanswerable": true,
+      "type": "unanswerable"
+    },
+    {
+      "question": "What are the terms in Nimbus's Series A term sheet?",
+      "expected_answer": "A $9.5M round led by Acacia Ventures at a $60M post-money valuation, with Meridian's $1.5M allocation and a board observer seat.",
+      "expected_support": [
+        "29_termsheet_nimbus-seriesa",
+        "20_investmentmemo_nimbus"
+      ],
+      "unanswerable": false,
+      "type": "simple"
+    },
+    {
+      "question": "What did the Nimbus customer reference say?",
+      "expected_answer": "Positive: a 3PL pilot customer confirmed Nimbus's AMRs are deployed in their warehouse, was positive on reliability, and is expanding the deployment.",
+      "expected_support": [
+        "31_referencecall_nimbus-customer"
+      ],
+      "unanswerable": false,
+      "type": "simple"
+    },
+    {
+      "question": "Who is leading Tessera's Series B?",
+      "expected_answer": "Redwood Capital.",
+      "expected_support": [
+        "23_boardupdate_tessera-seriesb-close"
+      ],
+      "unanswerable": false,
+      "type": "simple"
+    }
+  ]
+}

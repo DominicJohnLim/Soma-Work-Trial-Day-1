@@ -1,0 +1,37 @@
+**Call Recording Transcript**
+
+Date: May 14, 2024
+Participants: Priya Shah (Kestrel), Dan (Meridian), Alex (Meridian)
+Duration: 00:14:32
+
+---
+
+**[00:00:03]** Dan:
+Hey Priya, good to see you again. Alex is joining us today as well.
+
+**[00:00:08]** Priya Shah:
+Hey Dan, hey Alex. Thanks for having me back.
+
+**[00:00:11]** Alex:
+Hi Priya, great to meet you. Dan's been telling me about Kestrel.
+
+**[00:00:15]** Priya Shah:
+Awesome. Yeah, so just to kind of reiterate what we're building here—Kestrel is really focused on working-capital and supply-chain financing SaaS, and we're going after logistics SMBs specifically. That's the core of what we do.
+
+**[00:00:31]** Dan:
+Right, and you guys are seed-stage now, correct?
+
+**[00:00:35]** Priya Shah:
+Exactly. We're seed-stage and we're raising a seed round right now, so the timing is... yeah, we're in the middle of that process.
+
+**[00:00:43]** Alex:
+Got it. And Priya, can you tell me a little bit about your background before Kestrel?
+
+**[00:00:48]** Priya Shah:
+Sure. So I was previously at Plaid, which was an amazing experience. I spent about three years there working on [inaudible] and that's really where I got deep into fintech infrastructure.
+
+**[00:01:01]** Dan:
+That's great context. So when you think about the logistics SMB market...
+
+**[00:01:06]** Priya Shah:
+Yeah, I mean, it's huge and underserved, right? These companies are constantly dealing with cash flow issues because of payment terms and...

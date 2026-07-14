@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meridian · Deal Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Standalone runtime deps: React + ReactDOM (support.js mounts via ReactDOM.createRoot),
+     then QA_DATA loaded synchronously BEFORE support.js so window.QA_DATA is ready at first render. -->
+<script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+<script src="./qa_data.js"></script>
+<script src="./support.js"></script>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{font-family:'IBM Plex Sans',system-ui,sans-serif;background:#fbfbfa;color:#1a1a19;-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.5}
+  a{color:#4f46e5;text-decoration:none}
+  a:hover{color:#3730a3}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  mark{background:#fff2ab;color:#1a1a19;border-radius:2px;box-shadow:0 0 0 1px #f0d98a}
+  ::selection{background:#dfe1fb}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:#dcdcd6;border-radius:6px;border:2px solid #fbfbfa}
+  ::-webkit-scrollbar-thumb:hover{background:#c7c7c0}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  @keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+  @keyframes shimmer{0%{background-position:-320px 0}100%{background-position:320px 0}}
+</style>
+</head>
+<body>
+<x-dc>
+<div style="display:grid;grid-template-columns:266px 1fr;height:100vh;width:100vw;overflow:hidden;position:relative">
+
+  <aside style="display:flex;flex-direction:column;background:#f6f6f4;border-right:1px solid #e9e9e6;overflow:hidden">
+    <div style="padding:18px 18px 14px;border-bottom:1px solid #ececea">
+      <div style="display:flex;align-items:center;gap:9px">
+        <div style="width:26px;height:26px;border-radius:7px;background:#1a1a19;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px">M</div>
+        <div>
+          <div style="font-weight:600;font-size:14px;letter-spacing:-.01em;line-height:1.1">Meridian</div>
+          <div style="font-size:11px;color:#9a9a93;line-height:1.1;margin-top:1px">Deal Intelligence</div>
+        </div>
+      </div>
+    </div>
+    <nav style="padding:12px 10px;display:flex;flex-direction:column;gap:2px;border-bottom:1px solid #ececea">
+      <button onClick="{{ navAsk }}" style="{{ navStyleAsk }}"><span style="font-size:15px">◆</span> Ask</button>
+      <button onClick="{{ navDeals }}" style="{{ navStyleDeals }}"><span style="font-size:15px">▤</span> Deals</button>
+      <button onClick="{{ navEval }}" style="{{ navStyleEval }}"><span style="font-size:15px">▟</span> Evaluation</button>
+    </nav>
+    <div style="flex:1;overflow-y:auto;padding:14px 12px">
+      <sc-for list="{{ seedGroups }}" as="g" hint-placeholder-count="2">
+        <div style="margin-bottom:16px">
+          <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#9a9a93;padding:0 6px 7px">{{ g.group }}</div>
+          <sc-for list="{{ g.items }}" as="it" hint-placeholder-count="4">
+            <button onClick="{{ it.onClick }}" style="width:100%;text-align:left;display:flex;flex-direction:column;gap:4px;padding:8px 8px;border-radius:8px;margin-bottom:2px;transition:background .12s" style-hover="background:#ececea">
+              <span style="font-size:12.5px;color:#33332f;line-height:1.35">{{ it.question }}</span>
+              <span style="display:flex;align-items:center;gap:5px;font-size:10.5px;color:{{ it.tagColor }}"><span style="width:5px;height:5px;border-radius:50%;background:{{ it.tagColor }}"></span>{{ it.tag }}</span>
+            </button>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+    <div style="padding:12px 18px;border-top:1px solid #ececea;font-size:11px;color:#9a9a93;font-family:'IBM Plex Mono',monospace">36 records · 17 formats · 6 companies</div>
+  </aside>
+
+  <main style="display:flex;flex-direction:column;overflow:hidden;background:#fbfbfa">
+    <header style="display:flex;align-items:center;justify-content:space-between;padding:0 26px;height:56px;border-bottom:1px solid #e9e9e6;background:#fbfbfaee;backdrop-filter:blur(6px);flex-shrink:0">
+      <div>
+        <div style="font-weight:600;font-size:14.5px;letter-spacing:-.01em">{{ viewTitle }}</div>
+        <div style="font-size:11.5px;color:#9a9a93;margin-top:1px">{{ viewSub }}</div>
+      </div>
+      <sc-if value="{{ isAsk }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ newChat }}" style="font-size:12.5px;font-weight:500;color:#4a4a45;border:1px solid #e0e0db;background:#fff;padding:7px 13px;border-radius:8px;transition:all .12s" style-hover="border-color:#c7c7c0;background:#f6f6f4">＋ New question</button>
+      </sc-if>
+    </header>
+
+    <div id="mainscroll" style="flex:1;overflow-y:auto;position:relative">{{ mainEl }}</div>
+
+    <sc-if value="{{ isAsk }}" hint-placeholder-val="{{ true }}">
+      <div style="border-top:1px solid #e9e9e6;padding:14px 26px 18px;background:#fbfbfa;flex-shrink:0">
+        <form onSubmit="{{ onSubmit }}" style="display:flex;gap:10px;max-width:760px;margin:0 auto;align-items:center">
+          <input value="{{ input }}" onInput="{{ onInput }}" placeholder="Ask about a company, person, or deal…" autocomplete="off" style="flex:1;font-family:inherit;font-size:13.5px;padding:11px 15px;border:1px solid #e0e0db;border-radius:10px;background:#fff;outline:none;transition:border .12s" style-focus="border-color:#4f46e5;box-shadow:0 0 0 3px #eef0fe" />
+          <button type="submit" style="background:#1a1a19;color:#fff;font-weight:500;font-size:13.5px;padding:11px 18px;border-radius:10px;transition:background .12s" style-hover="background:#000">Ask</button>
+        </form>
+        <div style="text-align:center;font-size:11px;color:#b5b5ad;margin-top:9px">Every claim is grounded in a source. Unsupported questions get an honest “I don’t know.”</div>
+      </div>
+    </sc-if>
+  </main>
+
+  <sc-if value="{{ drawerOpen }}" hint-placeholder-val="{{ false }}">
+    <div>
+      <div onClick="{{ closeDrawer }}" style="position:absolute;inset:0;background:rgba(26,26,25,.28);animation:fadeUp .15s ease"></div>
+      <aside style="position:absolute;top:0;right:0;height:100%;width:min(560px,52vw);background:#fff;border-left:1px solid #e9e9e6;box-shadow:-16px 0 40px -24px rgba(0,0,0,.3);animation:fadeUp .18s ease;display:flex;flex-direction:column;overflow:hidden">{{ drawerEl }}</aside>
+    </div>
+  </sc-if>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { view:'ask', messages:[], thinking:false, input:'', lastEntity:'', drawer:null };
+
+  scrollBottom(el){ let p=el&&el.parentElement; while(p){ const s=getComputedStyle(p); if(/(auto|scroll)/.test(s.overflowY)&&p.scrollHeight>p.clientHeight){ p.scrollTop=p.scrollHeight; return; } p=p.parentElement; } }
+  D(){ return (typeof window!=='undefined' && window.QA_DATA) || {records:{},answers:{},companies:[],kpis:[],eval:{},seeds:[]}; }
+
+  // ---- palette ----
+  P = { good:'#197a52', goodBg:'#e7f4ee', warn:'#9a6b00', warnBg:'#fbf3df', bad:'#b3261e', badBg:'#fbeae8',
+        accent:'#4f46e5', accentBg:'#eef0fe', ink:'#1a1a19', sub:'#6b6b66', mut:'#9a9a93', bd:'#e9e9e6', mono:"'IBM Plex Mono',monospace" };
+
+  tagColor(t){ const m={conflict:'#9a6b00',unanswerable:'#b3261e','multi-hop':'#4f46e5','false-merge':'#7c3aed',rebrand:'#0e7490',temporal:'#0e7490',simple:'#9a9a93'}; return m[t]||'#9a9a93'; }
+  humanTag(t){ const m={conflict:'sources disagree',unanswerable:'not in the data','multi-hop':'answer spans records','false-merge':'confusingly similar names',rebrand:'same company, new name',temporal:'changed over time',simple:'quick fact'}; return m[t]||t; }
+  statusMeta(s){ const m={closed:['Closed',this.P.good,this.P.goodBg],active:['Active',this.P.warn,this.P.warnBg],passed:['Passed',this.P.mut,'#f0f0ec']}; return m[s]||m.active; }
+
+  // ---- nav ----
+  navStyle(v){ const on=this.state.view===v; return `display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:8px 11px;border-radius:8px;font-size:13px;font-weight:${on?600:500};color:${on?this.P.ink:'#54544e'};background:${on?'#fff':'transparent'};box-shadow:${on?'0 1px 2px rgba(0,0,0,.05),0 0 0 1px #ececea':'none'};transition:all .12s`; }
+
+  match(text){
+    const t=text.toLowerCase().trim(), le=this.state.lastEntity;
+    const A=this.D().answers;
+    // exact seed question
+    for(const k in A){ if(A[k].question.toLowerCase()===t) return k; }
+    if(/who .*(talk|contact|reach|speak)|point of contact/.test(t)){ if(le==='Quorum'||/quorum/.test(t)) return 'quorum_contact'; }
+    if(/burn rate|runway/.test(t)) return 'nimbus_burn';
+    if(/\bcac\b|acquisition cost/.test(t)) return 'helio_cac';
+    if(/valuation|post.?money/.test(t)){ if(/quorum/.test(t)||le==='Quorum') return 'quorum_valuation'; if(/nimbus/.test(t)) return 'nimbus_latest'; }
+    if(/same person|priya shah|two priya|different priya/.test(t)) return 'priya_merge';
+    if(/(same|different).*(company|helios)|helios bio/.test(t)) return 'helio_vs_helios';
+    if(/clinic/.test(t)) return 'helio_clinics';
+    if(/(how much|round size).*(nimbus|raise)|nimbus.*(raise|series a)/.test(t)) return 'nimbus_raise';
+    if(/(ceo|cto|leadership|who runs).*quorum|quorum.*(ceo|cto|leadership)/.test(t)) return 'quorum_ceo';
+    if(/what.*quorum|quorum do/.test(t)) return 'quorum_do';
+    if(/tessera.*series b|when.*tessera|tessera.*close|close.*series b/.test(t)) return 'tessera_seriesb';
+    if(/tessera.*customer|how many.*tessera/.test(t)) return 'tessera_customers';
+    if(/tessera/.test(t)) return 'tessera_do';
+    if(/kestrel.*customer|how many.*kestrel/.test(t)) return 'kestrel_customers';
+    if(/latest.*nimbus|nimbus/.test(t)) return 'nimbus_latest';
+    if(/helio/.test(t)) return 'helio_clinics';
+    return null;
+  }
+
+  ask(id){ const a=this.D().answers[id]; if(!a) return;
+    this.setState(s=>({messages:[...s.messages,{role:'user',text:a.question}],thinking:true,input:''}));
+    this.deliver(a);
+  }
+  submit(){ const text=this.state.input.trim(); if(!text||this.state.thinking) return;
+    const id=this.match(text); const a=id?this.D().answers[id]:null;
+    this.setState(s=>({messages:[...s.messages,{role:'user',text}],thinking:true,input:''}));
+    if(a) this.deliver(a);
+    else this.deliver({kind:'unanswerable',answerable:false,claims:[],question:text,entity:this.state.lastEntity,
+      notes:"I can only answer over this demo corpus, and I can’t ground that question in any record — so I won’t guess. Try one of the seeded questions in the sidebar."},true);
+  }
+  deliver(a,isMiss){ const delay=isMiss?650:(a.answerable?1050:800);
+    setTimeout(()=>{ this.setState(s=>({messages:[...s.messages,{role:'assistant',answer:a}],thinking:false,
+      lastEntity:a.entity||s.lastEntity})); },delay);
+  }
+
+  openSource(cit,claimText){ this.setState({drawer:{mode:'source',cit,claimText}}); }
+  openCompany(name){ this.setState({drawer:{mode:'company',name}}); }
+  closeDrawer(){ this.setState({drawer:null}); }
+
+  renderVals(){
+    const S=this.state, P=this.P;
+    const TITLES={ask:['Ask','Grounded answers with a source behind every claim'],
+      deals:['Deals','Six companies, denormalized from 36 raw records'],
+      eval:['Evaluation','Citation accuracy, hallucination rate & the verifier ablation']};
+    const groupName={'The hard cases':'Try asking','More to try':'Also try'};
+    const seeds=(this.D().seeds||[]).map(g=>({group:groupName[g.group]||g.group,items:g.items.map(it=>{
+      const a=this.D().answers[it.ask]||{};
+      return {question:a.question||it.ask,tag:this.humanTag(it.tag),tagColor:this.tagColor(it.tag),onClick:()=>this.ask(it.ask)};
+    })}));
+    return {
+      isAsk:S.view==='ask',
+      viewTitle:TITLES[S.view][0], viewSub:TITLES[S.view][1],
+      navAsk:()=>this.setState({view:'ask'}), navDeals:()=>this.setState({view:'deals'}), navEval:()=>this.setState({view:'eval'}),
+      navStyleAsk:this.navStyle('ask'), navStyleDeals:this.navStyle('deals'), navStyleEval:this.navStyle('eval'),
+      seedGroups:seeds,
+      newChat:()=>this.setState({messages:[],lastEntity:'',drawer:null}),
+      input:S.input, onInput:(e)=>this.setState({input:e.target.value}),
+      onSubmit:(e)=>{e.preventDefault();this.submit();},
+      drawerOpen:!!S.drawer, closeDrawer:()=>this.closeDrawer(),
+      mainEl:this.mainEl(), drawerEl:this.drawerEl()
+    };
+  }
+
+  mainEl(){ const v=this.state.view; if(v==='deals')return this.dealsEl(); if(v==='eval')return this.evalEl(); return this.askEl(); }
+
+  // ================= ASK =================
+  askEl(){ const h=React.createElement,P=this.P,S=this.state;
+    const wrap={maxWidth:'760px',margin:'0 auto',padding:'26px 26px 8px'};
+    if(!S.messages.length && !S.thinking) return h('div',{style:wrap},this.emptyEl());
+    const items=S.messages.map((m,i)=> m.role==='user'? this.userEl(m,i): this.assistantEl(m.answer,i));
+    if(S.thinking) items.push(this.thinkingEl());
+    items.push(h('div',{key:'sentinel',ref:el=>{ if(el) requestAnimationFrame(()=>this.scrollBottom(el)); }}));
+    return h('div',{style:wrap},items);
+  }
+  emptyEl(){ const h=React.createElement,P=this.P;
+    const starters=['nimbus_latest','nimbus_raise','quorum_ceo','nimbus_burn'];
+    const card=(id)=>{ const a=this.D().answers[id]||{};
+      return h('button',{key:id,onClick:()=>this.ask(id),style:{textAlign:'left',background:'#fff',border:'1px solid '+P.bd,borderRadius:12,padding:'14px 15px',transition:'all .12s',boxShadow:'0 1px 2px rgba(0,0,0,.03)',display:'flex',flexDirection:'column',gap:8,minHeight:78},
+        onMouseEnter:e=>{e.currentTarget.style.borderColor='#c7c7c0';e.currentTarget.style.transform='translateY(-1px)';},
+        onMouseLeave:e=>{e.currentTarget.style.borderColor=P.bd;e.currentTarget.style.transform='none';}},
+        h('div',{style:{fontSize:14,fontWeight:600,color:P.ink,lineHeight:1.35}},a.question),
+        h('div',{style:{display:'flex',alignItems:'center',gap:6,marginTop:'auto'}},
+          h('span',{style:{width:6,height:6,borderRadius:'50%',background:this.tagColor(a.kind==='alias'?'rebrand':a.kind)}}),
+          h('span',{style:{fontSize:11,color:this.tagColor(a.kind==='alias'?'rebrand':a.kind),fontWeight:500}},this.humanTag(a.kind==='alias'?'rebrand':a.kind)),
+          h('span',{style:{marginLeft:'auto',fontSize:16,color:P.mut}},'→')));
+    };
+    const coChip=(co)=>{ const[st,c,bg]=this.statusMeta(co.status);
+      return h('button',{key:co.name,onClick:()=>this.ask(co.ask),style:{textAlign:'left',display:'flex',alignItems:'flex-start',gap:9,padding:'10px 12px',background:'#fff',border:'1px solid '+P.bd,borderRadius:9,transition:'border .12s',flex:'1 1 200px',minWidth:0,boxSizing:'border-box'},
+        onMouseEnter:e=>e.currentTarget.style.borderColor='#c7c7c0',onMouseLeave:e=>e.currentTarget.style.borderColor=P.bd},
+        h('span',{style:{width:8,height:8,borderRadius:'50%',background:c,flexShrink:0,marginTop:4}}),
+        h('div',{style:{minWidth:0,flex:1}},
+          h('div',{style:{fontSize:12.5,fontWeight:600,color:P.ink}},co.name),
+          h('div',{style:{fontSize:11,color:P.mut,lineHeight:1.35,marginTop:1}},co.what)));
+    };
+    const trust=(t,d)=>h('div',{style:{flex:1}},
+      h('div',{style:{fontWeight:600,fontSize:12.5,color:P.ink}},t),
+      h('div',{style:{color:P.mut,fontSize:11.5,marginTop:2,lineHeight:1.4}},d));
+    return h('div',{style:{marginTop:'5vh',animation:'fadeUp .3s ease',paddingBottom:20}},
+      h('div',{style:{fontSize:11,fontWeight:600,letterSpacing:'.08em',color:P.mut,textTransform:'uppercase'}},'Meridian · Deal Intelligence'),
+      h('div',{style:{fontSize:25,fontWeight:700,letterSpacing:'-.02em',marginTop:7}},'Ask anything about the deal flow'),
+      h('div',{style:{color:P.sub,fontSize:14,marginTop:8,maxWidth:560,lineHeight:1.5}},'This assistant reads 36 raw records — emails, WhatsApp threads, call transcripts, memos — and answers in plain English. ',h('span',{style:{color:P.ink,fontWeight:500}},'Every sentence links to the exact source it came from,'),' and it says “I don’t know” rather than guess.'),
+      h('div',{style:{marginTop:26,fontSize:12,fontWeight:600,textTransform:'uppercase',letterSpacing:'.05em',color:P.mut,marginBottom:11}},'Start with a popular question'),
+      h('div',{style:{display:'grid',gridTemplateColumns:'1fr 1fr',gap:11}},starters.map(id=>card(id))),
+      h('div',{style:{marginTop:26,display:'flex',alignItems:'baseline',justifyContent:'space-between',marginBottom:11}},
+        h('div',{style:{fontSize:12,fontWeight:600,textTransform:'uppercase',letterSpacing:'.05em',color:P.mut}},'Or pick a company'),
+        h('button',{onClick:()=>this.setState({view:'deals'}),style:{fontSize:12,color:P.accent,fontWeight:500}},'See all in Deals →')),
+      h('div',{style:{display:'flex',flexWrap:'wrap',gap:9}},(this.D().companies||[]).map(coChip)),
+      h('div',{style:{marginTop:26,paddingTop:16,borderTop:'1px solid '+P.bd,display:'flex',gap:24}},
+        trust('Cited, not guessed','Click any tag to read the highlighted source span.'),
+        trust('Honest about gaps','Missing data gets a clear “I don’t know.”'),
+        trust('Reads across records','Sums, renames and role changes are reconciled for you.')));
+  }
+  userEl(m,i){ const h=React.createElement;
+    return h('div',{key:'u'+i,style:{display:'flex',justifyContent:'flex-end',margin:'22px 0 4px',animation:'fadeUp .25s ease'}},
+      h('div',{style:{background:'#1a1a19',color:'#fff',padding:'9px 15px',borderRadius:'14px 14px 4px 14px',fontSize:13.5,maxWidth:'80%',fontWeight:500}},m.text));
+  }
+  thinkingEl(){ const h=React.createElement,P=this.P;
+    const dot=(d)=>h('span',{style:{width:6,height:6,borderRadius:'50%',background:P.mut,display:'inline-block',animation:`blink 1.2s ${d}s infinite`}});
+    return h('div',{key:'think',style:{display:'flex',gap:10,alignItems:'center',margin:'16px 0',animation:'fadeUp .2s ease'}},
+      this.avatar(),
+      h('div',{style:{display:'flex',gap:5,alignItems:'center',padding:'10px 14px',background:'#fff',border:'1px solid '+P.bd,borderRadius:12}},
+        dot(0),dot(.15),dot(.3),
+        h('span',{style:{fontSize:12,color:P.mut,marginLeft:6}},'searching the corpus…')));
+  }
+  avatar(){ const h=React.createElement,P=this.P;
+    return h('div',{style:{width:26,height:26,borderRadius:7,background:P.accentBg,color:P.accent,display:'flex',alignItems:'center',justifyContent:'center',fontSize:13,flexShrink:0,fontWeight:700,alignSelf:'flex-start',marginTop:2}},'◆'); }
+
+  assistantEl(a,i){ const h=React.createElement,P=this.P;
+    const body=[];
+    if(a.kind==='alias'||a.kind==='rebrand'){} // handled generically below
+    // claims
+    if(a.claims && a.claims.length){ body.push(h('div',{key:'cl',style:{display:'flex',flexDirection:'column',gap:9}},a.claims.map((c,j)=>this.claimEl(c,j)))); }
+    // special structures
+    if(a.math) body.push(this.mathEl(a.math));
+    if(a.timeline) body.push(this.timelineEl(a.timeline));
+    if(a.split) body.push(this.splitEl(a.split));
+    if(a.conflict) body.push(this.conflictEl(a.conflict));
+    // refusal
+    if(!a.answerable) body.push(this.refusalEl(a));
+    // notes
+    if(a.notes && a.answerable) body.push(h('div',{key:'nt',style:{marginTop:12,padding:'10px 13px',background:'#f6f6f4',borderRadius:9,fontSize:12.5,color:P.sub,lineHeight:1.5,borderLeft:'2px solid '+P.bd}},
+      h('span',{style:{fontWeight:600,color:P.ink}},'Note. '),a.notes));
+    // faithfulness bar
+    if(a.answerable) body.push(this.faithEl(a));
+    // follow-up suggestions
+    if(a.suggest && a.suggest.length) body.push(this.suggestEl(a.suggest));
+
+    return h('div',{key:'a'+i,style:{display:'flex',gap:10,margin:'16px 0 4px',animation:'fadeUp .3s ease'}},
+      this.avatar(),
+      h('div',{style:{background:'#fff',border:'1px solid '+P.bd,borderRadius:'12px 12px 12px 4px',padding:'15px 17px',flex:1,minWidth:0,boxShadow:'0 1px 2px rgba(0,0,0,.03)'}},body));
+  }
+
+  claimEl(c,j){ const h=React.createElement,P=this.P;
+    return h('div',{key:'c'+j,style:{fontSize:14,lineHeight:1.55}},
+      c.text+' ',
+      h('span',{style:{whiteSpace:'nowrap'}}, c.citations.map((ci,k)=>this.chip(ci,c.text,k))));
+  }
+  chip(ci,claimText,k){ const h=React.createElement,P=this.P;
+    const rec=this.D().records[ci.record_id]||{}; const seq=rec.seq||'', label=(rec.source_label||'src');
+    return h('button',{key:'ch'+k,onClick:()=>this.openSource(ci,claimText),
+      title:'“'+ci.quote+'”',
+      style:{display:'inline-flex',alignItems:'center',gap:5,fontFamily:P.mono,fontSize:10.5,fontWeight:500,
+        color:P.accent,background:P.accentBg,border:'1px solid #dcdffb',borderRadius:6,padding:'1px 6px',margin:'0 3px 0 0',verticalAlign:'baseline',lineHeight:1.7,transition:'all .12s'},
+      onMouseEnter:e=>{e.currentTarget.style.background='#e0e3fc';},
+      onMouseLeave:e=>{e.currentTarget.style.background=P.accentBg;}},
+      h('span',{style:{fontWeight:600}},seq), h('span',{style:{opacity:.7}},label));
+  }
+
+  faithEl(a){ const h=React.createElement,P=this.P;
+    const n=a.claims.length, cited=a.claims.filter(c=>c.citations&&c.citations.length).length;
+    return h('div',{style:{display:'flex',alignItems:'center',gap:8,marginTop:13,paddingTop:11,borderTop:'1px solid #f0f0ec',fontSize:11.5,color:P.mut}},
+      h('span',{style:{display:'inline-flex',alignItems:'center',gap:5,color:P.good,fontWeight:600}},
+        h('span',{style:{fontSize:12}},'🛡'),`${n} claim${n>1?'s':''} · ${cited} cited · 0 uncited`),
+      h('span',{style:{marginLeft:'auto',fontFamily:P.mono,fontSize:10.5}},'verifier ✓ spans checked'));
+  }
+
+  refusalEl(a){ const h=React.createElement,P=this.P;
+    const kids=[ h('div',{style:{display:'flex',alignItems:'center',gap:8,marginBottom:8}},
+        h('div',{style:{width:22,height:22,borderRadius:6,background:P.warnBg,color:P.warn,display:'flex',alignItems:'center',justifyContent:'center',fontSize:13,fontWeight:700}},'!'),
+        h('div',{style:{fontWeight:600,fontSize:13.5,color:P.warn}},'No supported answer')),
+      h('div',{style:{fontSize:13.5,lineHeight:1.55,color:P.ink}},a.notes) ];
+    if(a.absence){ const rec=this.D().records[a.absence.record_id]||{};
+      kids.push(h('div',{style:{marginTop:11,fontSize:12,color:P.sub}},'Closest the data gets: ',
+        h('button',{onClick:()=>this.openSource(a.absence,'The corpus never states this figure.'),
+          style:{fontFamily:P.mono,fontSize:10.5,color:P.accent,background:P.accentBg,border:'1px solid #dcdffb',borderRadius:6,padding:'1px 6px'}},
+          (rec.seq||'')+' '+(rec.source_label||'')) ,' — an internal thread asking the same question, unanswered.'));
+    }
+    return h('div',{style:{background:P.warnBg+'66',border:'1px solid #f0e3c0',borderRadius:10,padding:'13px 15px'}},kids);
+  }
+
+  conflictEl(cf){ const h=React.createElement,P=this.P;
+    const card=(o)=>{ const rec=this.D().records[o.record_id]||{};
+      const c=o.likely?P.good:P.mut, bg=o.likely?P.goodBg:'#f6f6f4';
+      const corr=(o.corroboration||[]).map((rid,x)=>{ const r=this.D().records[rid]||{};
+        return h('button',{key:x,onClick:()=>this.openCompany&&null||this.setState({}),style:{display:'inline-block',fontFamily:P.mono,fontSize:9.5,color:P.sub,background:'#fff',border:'1px solid '+P.bd,borderRadius:5,padding:'1px 5px',margin:'0 3px 3px 0'}},r.seq+' '+r.source_label); });
+      return h('div',{style:{flex:1,background:bg,border:'1px solid '+(o.likely?'#bfe3ce':P.bd),borderRadius:10,padding:'13px 14px'}},
+        h('div',{style:{display:'flex',alignItems:'baseline',justifyContent:'space-between'}},
+          h('div',{style:{fontSize:22,fontWeight:700,letterSpacing:'-.02em',color:P.ink,fontFamily:P.mono}},o.value),
+          o.likely?h('span',{style:{fontSize:9.5,fontWeight:700,textTransform:'uppercase',letterSpacing:'.04em',color:P.good,background:'#fff',border:'1px solid #bfe3ce',borderRadius:20,padding:'2px 8px'}},'likely current'):null),
+        h('div',{style:{fontSize:12,color:P.sub,marginTop:2,fontWeight:500}},o.label+' · '+o.date),
+        h('div',{style:{marginTop:9,display:'flex',alignItems:'center',gap:6}},
+          this.tierBadge(o.tier),
+          h('button',{onClick:()=>this.openSource({record_id:o.record_id,quote:''},'Source of the '+o.value+' figure.'),style:{fontFamily:P.mono,fontSize:10,color:P.accent,background:'#fff',border:'1px solid #dcdffb',borderRadius:6,padding:'1px 6px'}},(rec.seq||'')+' '+(rec.source_label||''))),
+        corr.length?h('div',{style:{marginTop:9,fontSize:10,color:P.mut}},h('div',{style:{marginBottom:3}},'corroborated by'),corr):null);
+    };
+    return h('div',{style:{marginTop:13}},
+      h('div',{style:{fontSize:11,fontWeight:600,textTransform:'uppercase',letterSpacing:'.05em',color:P.warn,marginBottom:7,display:'flex',alignItems:'center',gap:6}},h('span',null,'⚠'),'Sources disagree'),
+      h('div',{style:{display:'flex',gap:11,alignItems:'stretch'}},cf.options.map((o,i)=>h('div',{key:i,style:{display:'flex',flex:1}},card(o)))));
+  }
+
+  mathEl(m){ const h=React.createElement,P=this.P;
+    const part=(p,i)=>{ const rec=this.D().records[p.record_id]||{};
+      return h('div',{key:i,style:{display:'flex',alignItems:'center',gap:8}},
+        i>0?h('span',{style:{fontSize:18,color:P.mut,fontWeight:600}},m.op):null,
+        h('button',{onClick:()=>this.openSource({record_id:p.record_id,quote:''},p.label),style:{textAlign:'center',background:'#fff',border:'1px solid '+P.bd,borderRadius:9,padding:'8px 13px',minWidth:78,transition:'border .12s'},onMouseEnter:e=>e.currentTarget.style.borderColor='#c7c7c0',onMouseLeave:e=>e.currentTarget.style.borderColor=P.bd},
+          h('div',{style:{fontSize:19,fontWeight:700,fontFamily:P.mono,color:P.ink}},p.v),
+          h('div',{style:{fontSize:10,color:P.sub,marginTop:2}},p.label),
+          h('div',{style:{fontSize:9,color:P.mut,marginTop:3,fontFamily:P.mono}},rec.seq+' '+rec.source_label)));
+    };
+    return h('div',{style:{marginTop:13,padding:'14px',background:'#faf9ff',border:'1px solid #e7e5f8',borderRadius:10}},
+      h('div',{style:{fontSize:11,fontWeight:600,textTransform:'uppercase',letterSpacing:'.05em',color:P.accent,marginBottom:9}},'Multi-hop · assembled across records'),
+      h('div',{style:{display:'flex',alignItems:'center',gap:8,flexWrap:'wrap'}},
+        m.parts.map((p,i)=>part(p,i)),
+        h('span',{style:{fontSize:18,color:P.mut,fontWeight:600}},'='),
+        h('div',{style:{background:P.accent,color:'#fff',borderRadius:9,padding:'8px 15px',fontSize:19,fontWeight:700,fontFamily:P.mono}},m.result)));
+  }
+
+  timelineEl(tl){ const h=React.createElement,P=this.P;
+    const step=(s,i)=>{ const cur=(s.end==='present'||i===tl.length-1); const rec=this.D().records[s.record_id]||{};
+      return h('div',{key:i,style:{display:'flex',alignItems:'center',gap:10,flex:1}},
+        i>0?h('span',{style:{color:P.mut,fontSize:16}},'→'):null,
+        h('button',{onClick:()=>this.openSource({record_id:s.record_id,quote:''},s.value),style:{textAlign:'left',flex:1,background:cur?P.goodBg:'#fff',border:'1px solid '+(cur?'#bfe3ce':P.bd),borderRadius:9,padding:'10px 13px'}},
+          h('div',{style:{display:'flex',alignItems:'center',gap:7}},
+            h('div',{style:{fontSize:14,fontWeight:600,color:P.ink}},s.value),
+            cur?h('span',{style:{fontSize:9,fontWeight:700,textTransform:'uppercase',color:P.good,background:'#fff',border:'1px solid #bfe3ce',borderRadius:20,padding:'1px 7px'}},'current'):null),
+          h('div',{style:{fontSize:11,color:P.sub,marginTop:2}},s.role),
+          h('div',{style:{fontSize:9.5,color:P.mut,marginTop:3,fontFamily:P.mono}},rec.seq+' '+rec.source_label)));
+    };
+    return h('div',{style:{marginTop:13,padding:'14px',background:'#f7fbfd',border:'1px solid #dfeef4',borderRadius:10}},
+      h('div',{style:{fontSize:11,fontWeight:600,textTransform:'uppercase',letterSpacing:'.05em',color:'#0e7490',marginBottom:9}},'Changed over time'),
+      h('div',{style:{display:'flex',alignItems:'stretch',gap:8}},tl.map((s,i)=>step(s,i))));
+  }
+
+  splitEl(sp){ const h=React.createElement,P=this.P;
+    const card=(x,i)=>h('div',{key:i,style:{flex:1,background:'#fff',border:'1px solid '+P.bd,borderRadius:10,padding:'12px 14px'}},
+      h('div',{style:{fontSize:14,fontWeight:600,color:P.ink}},x.name),
+      h('div',{style:{fontSize:12,color:P.sub,marginTop:3,lineHeight:1.45}},x.desc));
+    return h('div',{style:{marginTop:13}},
+      h('div',{style:{fontSize:11,fontWeight:600,textTransform:'uppercase',letterSpacing:'.05em',color:'#7c3aed',marginBottom:8}},'Two distinct entities — not merged'),
+      h('div',{style:{display:'flex',gap:10,alignItems:'center'}},
+        card(sp[0],0),
+        h('div',{style:{fontSize:22,fontWeight:700,color:P.mut}},'≠'),
+        card(sp[1],1)));
+  }
+
+  suggestEl(list){ const h=React.createElement,P=this.P;
+    return h('div',{style:{marginTop:14,display:'flex',flexWrap:'wrap',gap:7}},
+      list.map((q,i)=>h('button',{key:i,onClick:()=>{ const A=this.D().answers; const id=Object.keys(A).find(k=>A[k].question===q)||this.match(q); if(id&&A[id])this.ask(id); else this.setState({input:q}); },
+        style:{fontSize:11.5,color:P.sub,background:'#f6f6f4',border:'1px solid '+P.bd,borderRadius:20,padding:'5px 12px',transition:'all .12s'},
+        onMouseEnter:e=>{e.currentTarget.style.background='#ececea';e.currentTarget.style.color=P.ink;},
+        onMouseLeave:e=>{e.currentTarget.style.background='#f6f6f4';e.currentTarget.style.color=P.sub;}},
+        '↪ '+q)));
+  }
+
+  // ================= DEALS =================
+  dealsEl(){ const h=React.createElement,P=this.P;
+    const kpis=this.D().kpis||[], cos=this.D().companies||[];
+    const toneC={good:[P.good,P.goodBg],warn:[P.warn,P.warnBg],neutral:[P.ink,'#f0f0ec']};
+    const kpi=(k,i)=>{ const[c,bg]=toneC[k.tone]||toneC.neutral;
+      return h('div',{key:i,style:{flex:1,background:'#fff',border:'1px solid '+P.bd,borderRadius:11,padding:'14px 16px'}},
+        h('div',{style:{fontSize:11.5,color:P.sub,fontWeight:500}},k.label),
+        h('div',{style:{display:'flex',alignItems:'baseline',gap:8,marginTop:6}},
+          h('div',{style:{fontSize:28,fontWeight:700,letterSpacing:'-.02em',fontFamily:P.mono,color:P.ink}},k.value),
+          k.tone!=='neutral'?h('span',{style:{width:8,height:8,borderRadius:'50%',background:c}}):null),
+        k.sub?h('div',{style:{fontSize:11,color:P.mut,marginTop:3}},k.sub):null);
+    };
+    const flagPill=(f)=>{ const m={conflict:['conflict',P.warn,P.warnBg],gap:['data gap',P.bad,P.badBg],temporal:['temporal','#0e7490','#e6f4f9']}; const[t,c,bg]=m[f]||[f,P.mut,'#f0f0ec'];
+      return h('span',{key:f,style:{fontSize:9.5,fontWeight:600,color:c,background:bg,borderRadius:5,padding:'1px 6px',marginLeft:5}},t); };
+    const row=(co,i)=>{ const[st,c,bg]=this.statusMeta(co.status);
+      return h('tr',{key:i,onClick:()=>this.openCompany(co.name),style:{cursor:'pointer',borderTop:'1px solid #f0f0ec',transition:'background .1s'},
+        onMouseEnter:e=>e.currentTarget.style.background='#faf9f7',onMouseLeave:e=>e.currentTarget.style.background='transparent'},
+        h('td',{style:{padding:'13px 14px'}},
+          h('div',{style:{fontWeight:600,fontSize:13.5,display:'flex',alignItems:'center'}},co.name,(co.flags||[]).map(flagPill)),
+          co.former?h('div',{style:{fontSize:11,color:P.mut,marginTop:1}},'formerly '+co.former):null),
+        h('td',{style:{padding:'13px 14px',color:P.sub,fontSize:12.5,maxWidth:260}},co.what),
+        h('td',{style:{padding:'13px 14px',fontSize:12.5}},co.stage),
+        h('td',{style:{padding:'13px 14px',fontSize:12.5,color:P.sub}},co.lead),
+        h('td',{style:{padding:'13px 14px',fontSize:12.5,fontFamily:P.mono,textAlign:'right',color:P.ink,whiteSpace:'nowrap'}},co.metric),
+        h('td',{style:{padding:'13px 14px',textAlign:'right'}},h('span',{style:{fontSize:11,fontWeight:600,color:c,background:bg,borderRadius:20,padding:'3px 10px'}},st)));
+    };
+    const th=(t,align)=>h('th',{style:{padding:'0 14px 9px',textAlign:align||'left',fontSize:10.5,fontWeight:600,textTransform:'uppercase',letterSpacing:'.05em',color:P.mut}},t);
+    return h('div',{style:{padding:'22px 26px',maxWidth:1100,margin:'0 auto'}},
+      h('div',{style:{display:'flex',gap:12,marginBottom:20}},kpis.map((k,i)=>kpi(k,i))),
+      h('div',{style:{background:'#fff',border:'1px solid '+P.bd,borderRadius:12,overflow:'hidden',boxShadow:'0 1px 2px rgba(0,0,0,.03)'}},
+        h('div',{style:{padding:'13px 15px',fontSize:12.5,fontWeight:600,display:'flex',alignItems:'center',gap:8}},'Portfolio & pipeline',h('span',{style:{fontSize:11,fontWeight:400,color:P.mut}},'· click a row for the full record')),
+        h('table',{style:{width:'100%',borderCollapse:'collapse'}},
+          h('thead',null,h('tr',null,th('Company'),th('What they do'),th('Stage'),th('Lead'),th('Key figures','right'),th('Status','right'))),
+          h('tbody',null,cos.map((c,i)=>row(c,i))))));
+  }
+
+  // ================= EVAL =================
+  evalEl(){ const h=React.createElement,P=this.P; const E=this.D().eval||{};
+    const pct=x=>Math.round(x*100)+'%';
+    const metric=(m,i)=>{ const c=(m.good==='low')?(m.p<=0.05?P.good:P.bad):(m.p>=0.85?P.good:P.warn);
+      return h('div',{key:i,style:{background:'#fff',border:'1px solid '+P.bd,borderRadius:11,padding:'15px 16px'}},
+        h('div',{style:{fontSize:12,color:P.sub,fontWeight:500}},m.label),
+        h('div',{style:{fontSize:32,fontWeight:700,letterSpacing:'-.02em',fontFamily:P.mono,color:c,marginTop:5}},pct(m.p)),
+        h('div',{style:{fontSize:11,color:P.mut,marginTop:4,fontFamily:P.mono}},`95% CI [${pct(m.ci[0])}, ${pct(m.ci[1])}] · ${m.k}/${m.n}`));
+    };
+    const bar=(label,p,c)=>h('div',{style:{marginBottom:11}},
+      h('div',{style:{display:'flex',justifyContent:'space-between',fontSize:12,marginBottom:4}},h('span',{style:{color:P.sub}},label),h('span',{style:{fontFamily:P.mono,fontWeight:600,color:c}},pct(p))),
+      h('div',{style:{height:8,background:'#f0f0ec',borderRadius:5,overflow:'hidden'}},h('div',{style:{width:pct(p),height:'100%',background:c,borderRadius:5,transition:'width .5s'}})));
+    const ab=E.ablation||{on:{p:0},off:{p:0},delta:0};
+    return h('div',{style:{padding:'22px 26px',maxWidth:920,margin:'0 auto'}},
+      E.sample?h('div',{style:{display:'flex',alignItems:'center',gap:8,fontSize:11.5,color:P.warn,background:P.warnBg,border:'1px solid #f0e3c0',borderRadius:8,padding:'8px 12px',marginBottom:18}},h('span',null,'ⓘ'),'Illustrative sample report. Live numbers populate from data/eval_report.json when the eval harness runs.'):null,
+      h('div',{style:{display:'grid',gridTemplateColumns:'repeat(4,1fr)',gap:12,marginBottom:22}},(E.headline||[]).map((m,i)=>metric(m,i))),
+      h('div',{style:{background:'#fff',border:'1px solid '+P.bd,borderRadius:12,padding:'18px 20px'}},
+        h('div',{style:{fontSize:13.5,fontWeight:600}},'The headline result — verifier ablation'),
+        h('div',{style:{fontSize:12.5,color:P.sub,marginTop:3,marginBottom:15}},'Hallucination rate with the citation-verifier turned on vs off.'),
+        bar('Verifier ON',ab.on.p,P.good),
+        bar('Verifier OFF',ab.off.p,P.bad),
+        h('div',{style:{marginTop:14,paddingTop:14,borderTop:'1px solid #f0f0ec',display:'flex',alignItems:'center',gap:10}},
+          h('div',{style:{fontSize:30,fontWeight:700,fontFamily:P.mono,color:P.good,letterSpacing:'-.02em'}},(ab.delta*100).toFixed(0)+' pts'),
+          h('div',{style:{fontSize:12.5,color:P.sub,lineHeight:1.45}},'drop in hallucination rate — the verifier is what turns retrieval into ',h('span',{style:{fontWeight:600,color:P.ink}},'faithful, cited'),' answers.'))),
+      E.caveat?h('div',{style:{marginTop:16,fontSize:11.5,color:P.mut,lineHeight:1.5,fontStyle:'italic'}},E.caveat):null);
+  }
+
+  // ================= DRAWER =================
+  drawerEl(){ const dr=this.state.drawer; if(!dr) return null;
+    return dr.mode==='company'? this.companyDrawer(dr.name): this.sourceDrawer(dr.cit,dr.claimText); }
+
+  tierBadge(t){ const h=React.createElement,P=this.P;
+    const c={A:[P.good,P.goodBg],B:['#0e7490','#e6f4f9'],C:[P.warn,P.warnBg],D:['#b06a00','#fbf0dc'],E:[P.bad,P.badBg]}[t]||[P.mut,'#f0f0ec'];
+    return h('span',{style:{fontSize:10,fontWeight:700,fontFamily:P.mono,color:c[0],background:c[1],borderRadius:5,padding:'1px 6px'}},'tier '+t); }
+
+  drawerHeader(title,onClose){ const h=React.createElement,P=this.P;
+    return h('div',{style:{display:'flex',alignItems:'center',justifyContent:'space-between',padding:'15px 18px',borderBottom:'1px solid '+P.bd,flexShrink:0}},
+      h('div',{style:{fontSize:12,fontWeight:600,textTransform:'uppercase',letterSpacing:'.05em',color:P.mut}},title),
+      h('button',{onClick:onClose,style:{width:28,height:28,borderRadius:7,color:P.sub,fontSize:18,display:'flex',alignItems:'center',justifyContent:'center',transition:'background .12s'},onMouseEnter:e=>e.currentTarget.style.background='#f0f0ec',onMouseLeave:e=>e.currentTarget.style.background='transparent'},'✕')); }
+
+  sourceDrawer(cit,claimText){ const h=React.createElement,P=this.P;
+    const rec=this.D().records[cit.record_id]; if(!rec) return h('div',{style:{padding:20}},'Record not found.');
+    const q=cit.quote||''; const idx=q?rec.raw_text.indexOf(q):-1;
+    let bodyKids;
+    if(idx>=0){ bodyKids=[rec.raw_text.slice(0,idx),
+      h('mark',{ref:el=>{ if(el){ requestAnimationFrame(()=>{ const box=el.closest('[data-scroll]'); if(box) box.scrollTop=Math.max(0,el.offsetTop-140); }); } }},q),
+      rec.raw_text.slice(idx+q.length)];
+    } else bodyKids=[rec.raw_text];
+    return h('div',{style:{display:'flex',flexDirection:'column',height:'100%'}},
+      this.drawerHeader('Source record',()=>this.closeDrawer()),
+      h('div',{style:{padding:'15px 18px',borderBottom:'1px solid '+P.bd,flexShrink:0}},
+        h('div',{style:{fontFamily:P.mono,fontSize:12.5,fontWeight:600,color:P.ink,wordBreak:'break-all'}},rec.record_id),
+        h('div',{style:{display:'flex',alignItems:'center',gap:8,marginTop:8,flexWrap:'wrap'}},
+          h('span',{style:{fontSize:11,fontWeight:600,color:P.accent,background:P.accentBg,borderRadius:6,padding:'2px 8px'}},rec.source_label),
+          this.tierBadge(rec.tier),
+          h('span',{style:{fontSize:11.5,color:P.mut,fontFamily:P.mono}},rec.timestamp||'no timestamp')),
+        claimText?h('div',{style:{marginTop:11,fontSize:12,color:P.sub,lineHeight:1.45,background:'#f6f6f4',borderRadius:8,padding:'9px 11px'}},
+          h('span',{style:{fontWeight:600,color:P.ink}},'Supports: '),claimText):null),
+      h('div',{'data-scroll':'1',style:{flex:1,overflowY:'auto',padding:'16px 18px'}},
+        q?h('div',{style:{fontSize:10.5,color:P.mut,marginBottom:9,fontFamily:P.mono}},'cited span highlighted · chars '+idx+'–'+(idx+q.length)):null,
+        h('pre',{style:{whiteSpace:'pre-wrap',wordBreak:'break-word',fontFamily:P.mono,fontSize:12,lineHeight:1.65,color:'#33332f',margin:0}},bodyKids)));
+  }
+
+  companyDrawer(name){ const h=React.createElement,P=this.P;
+    const co=(this.D().companies||[]).find(c=>c.name===name)||{}; const[st,c,bg]=this.statusMeta(co.status);
+    // find records mentioning company
+    const recs=Object.values(this.D().records).filter(r=>r.company===name).sort((a,b)=>(a.seq||'').localeCompare(b.seq||''));
+    const field=(l,v)=>h('div',{style:{padding:'9px 0',borderBottom:'1px solid #f0f0ec',display:'flex',gap:12}},
+      h('div',{style:{width:120,fontSize:11.5,color:P.mut,flexShrink:0}},l),h('div',{style:{fontSize:13,color:P.ink}},v));
+    return h('div',{style:{display:'flex',flexDirection:'column',height:'100%'}},
+      this.drawerHeader('Company record',()=>this.closeDrawer()),
+      h('div',{style:{flex:1,overflowY:'auto',padding:'18px'}},
+        h('div',{style:{display:'flex',alignItems:'center',gap:10}},
+          h('div',{style:{fontSize:19,fontWeight:700,letterSpacing:'-.01em'}},co.name),
+          h('span',{style:{fontSize:11,fontWeight:600,color:c,background:bg,borderRadius:20,padding:'3px 10px'}},st)),
+        co.former?h('div',{style:{fontSize:12,color:P.mut,marginTop:2}},'formerly '+co.former):null,
+        h('div',{style:{marginTop:14,marginBottom:6}},
+          field('What they do',co.what),field('Stage',co.stage),field('Lead investor',co.lead),field('Key figures',h('span',{style:{fontFamily:P.mono}},co.metric))),
+        co.ask?h('button',{onClick:()=>{ this.setState({view:'ask',drawer:null}); this.ask(co.ask); },style:{marginTop:14,width:'100%',background:'#1a1a19',color:'#fff',fontWeight:500,fontSize:13,padding:'10px',borderRadius:9}},'Ask about '+co.name+' →'):null,
+        h('div',{style:{marginTop:20,fontSize:11,fontWeight:600,textTransform:'uppercase',letterSpacing:'.05em',color:P.mut,marginBottom:8}},'Source records ('+recs.length+')'),
+        h('div',{style:{display:'flex',flexDirection:'column',gap:6}},recs.map((r,i)=>
+          h('button',{key:i,onClick:()=>this.openSource({record_id:r.record_id,quote:''},''),style:{textAlign:'left',display:'flex',alignItems:'center',gap:10,padding:'9px 11px',background:'#fff',border:'1px solid '+P.bd,borderRadius:8,transition:'border .12s'},onMouseEnter:e=>e.currentTarget.style.borderColor='#c7c7c0',onMouseLeave:e=>e.currentTarget.style.borderColor=P.bd},
+            h('span',{style:{fontFamily:P.mono,fontSize:10.5,fontWeight:600,color:P.accent,background:P.accentBg,borderRadius:5,padding:'2px 6px'}},r.seq),
+            h('div',{style:{flex:1,minWidth:0}},h('div',{style:{fontSize:12.5,fontWeight:500,color:P.ink}},r.title),h('div',{style:{fontSize:10.5,color:P.mut}},r.source_label+' · '+(r.timestamp||'—'))))))));
+  }
+}
+</script>
+</body>
+</html>

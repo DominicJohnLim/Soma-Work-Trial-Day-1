@@ -1,0 +1,27 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+INSTRUCTIONS.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+
+# Node
+node_modules/
+
+# Agent scaffolding / tooling
+CLAUDE.md
+.agents/
+.claude/
+.gstack/
+.lavish/
+skills-lock.json
+
+# Internal docs (write-up source; include selectively when finalizing)
+docs/

@@ -1,0 +1,623 @@
+{
+  "report": {
+    "overall": {
+      "n_questions": 36,
+      "n_claims": 31,
+      "citation_accuracy": 1.0,
+      "hallucination_rate": 0.0,
+      "abstention_precision": 0.2727272727272727,
+      "abstention_recall": 1.0,
+      "answer_correctness": 0.4722222222222222,
+      "support_overlap": 0.1908730158730159,
+      "conflict_handling": 0.0,
+      "follow_up": 1.0
+    },
+    "per_type": {
+      "alias": {
+        "n_questions": 2,
+        "n_claims": 5,
+        "citation_accuracy": 1.0,
+        "hallucination_rate": 0.0,
+        "abstention_precision": null,
+        "abstention_recall": null,
+        "answer_correctness": 1.0,
+        "support_overlap": 0.23809523809523808,
+        "conflict_handling": null,
+        "follow_up": null
+      },
+      "conflict": {
+        "n_questions": 2,
+        "n_claims": 1,
+        "citation_accuracy": 1.0,
+        "hallucination_rate": 0.0,
+        "abstention_precision": 0.0,
+        "abstention_recall": null,
+        "answer_correctness": 0.5,
+        "support_overlap": 0.125,
+        "conflict_handling": 0.0,
+        "follow_up": null
+      },
+      "false_merge": {
+        "n_questions": 2,
+        "n_claims": 7,
+        "citation_accuracy": 1.0,
+        "hallucination_rate": 0.0,
+        "abstention_precision": null,
+        "abstention_recall": null,
+        "answer_correctness": 1.0,
+        "support_overlap": 0.8333333333333333,
+        "conflict_handling": null,
+        "follow_up": null
+      },
+      "follow_up": {
+        "n_questions": 1,
+        "n_claims": 2,
+        "citation_accuracy": 1.0,
+        "hallucination_rate": 0.0,
+        "abstention_precision": null,
+        "abstention_recall": null,
+        "answer_correctness": 0.0,
+        "support_overlap": 0.3333333333333333,
+        "conflict_handling": null,
+        "follow_up": 1.0
+      },
+      "multi_hop": {
+        "n_questions": 3,
+        "n_claims": 4,
+        "citation_accuracy": 1.0,
+        "hallucination_rate": 0.0,
+        "abstention_precision": 0.0,
+        "abstention_recall": null,
+        "answer_correctness": 0.0,
+        "support_overlap": 0.0,
+        "conflict_handling": null,
+        "follow_up": null
+      },
+      "simple": {
+        "n_questions": 17,
+        "n_claims": 11,
+        "citation_accuracy": 1.0,
+        "hallucination_rate": 0.0,
+        "abstention_precision": 0.0,
+        "abstention_recall": null,
+        "answer_correctness": 0.35294117647058826,
+        "support_overlap": 0.14705882352941177,
+        "conflict_handling": null,
+        "follow_up": null
+      },
+      "temporal": {
+        "n_questions": 3,
+        "n_claims": 1,
+        "citation_accuracy": 1.0,
+        "hallucination_rate": 0.0,
+        "abstention_precision": 0.0,
+        "abstention_recall": null,
+        "answer_correctness": 0.0,
+        "support_overlap": 0.16666666666666666,
+        "conflict_handling": null,
+        "follow_up": null
+      },
+      "unanswerable": {
+        "n_questions": 6,
+        "n_claims": 0,
+        "citation_accuracy": null,
+        "hallucination_rate": null,
+        "abstention_precision": 1.0,
+        "abstention_recall": 1.0,
+        "answer_correctness": 1.0,
+        "support_overlap": null,
+        "conflict_handling": null,
+        "follow_up": null
+      }
+    },
+    "per_question": [
+      {
+        "question": "What's the latest on Nimbus?",
+        "type": "alias",
+        "unanswerable": false,
+        "abstained": false,
+        "n_claims": 3,
+        "n_supported": 3,
+        "answer_correct": true,
+        "support_overlap": 0.14285714285714285,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "What was Nimbus Robotics previously called?",
+        "type": "alias",
+        "unanswerable": false,
+        "abstained": false,
+        "n_claims": 2,
+        "n_supported": 2,
+        "answer_correct": true,
+        "support_overlap": 0.3333333333333333,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "How much did Nimbus raise in its Series A?",
+        "type": "conflict",
+        "unanswerable": false,
+        "abstained": false,
+        "n_claims": 1,
+        "n_supported": 1,
+        "answer_correct": true,
+        "support_overlap": 0.25,
+        "conflict_handled": false,
+        "follow_up_ok": null
+      },
+      {
+        "question": "How many clinics does Helio Health have?",
+        "type": "multi_hop",
+        "unanswerable": false,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": false,
+        "support_overlap": 0.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "Who is Quorum's CEO?",
+        "type": "temporal",
+        "unanswerable": false,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": false,
+        "support_overlap": 0.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "Is Helio Health the same company as Helios Bio?",
+        "type": "false_merge",
+        "unanswerable": false,
+        "abstained": false,
+        "n_claims": 2,
+        "n_supported": 2,
+        "answer_correct": true,
+        "support_overlap": 1.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "What is Nimbus Robotics' burn rate?",
+        "type": "unanswerable",
+        "unanswerable": true,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": true,
+        "support_overlap": null,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "What is Helio Health's customer acquisition cost (CAC)?",
+        "type": "unanswerable",
+        "unanswerable": true,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": true,
+        "support_overlap": null,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "What is Quorum's valuation / post-money?",
+        "type": "unanswerable",
+        "unanswerable": true,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": true,
+        "support_overlap": null,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "What does Quorum do?",
+        "type": "simple",
+        "unanswerable": false,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": false,
+        "support_overlap": 0.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "Who founded Quorum?",
+        "type": "simple",
+        "unanswerable": false,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": false,
+        "support_overlap": 0.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "Who is leading Nimbus's Series A?",
+        "type": "simple",
+        "unanswerable": false,
+        "abstained": false,
+        "n_claims": 1,
+        "n_supported": 1,
+        "answer_correct": true,
+        "support_overlap": 0.5,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "What is Nimbus's post-money valuation?",
+        "type": "simple",
+        "unanswerable": false,
+        "abstained": false,
+        "n_claims": 3,
+        "n_supported": 3,
+        "answer_correct": true,
+        "support_overlap": 1.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "What terms did Meridian secure in the Nimbus deal?",
+        "type": "multi_hop",
+        "unanswerable": false,
+        "abstained": false,
+        "n_claims": 4,
+        "n_supported": 4,
+        "answer_correct": false,
+        "support_overlap": 0.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "What is Helio Health's ARR?",
+        "type": "simple",
+        "unanswerable": false,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": false,
+        "support_overlap": 0.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "Who introduced Nimbus (then Cirrus) to Meridian?",
+        "type": "simple",
+        "unanswerable": false,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": false,
+        "support_overlap": 0.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "Who is Quorum's CTO?",
+        "type": "temporal",
+        "unanswerable": false,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": false,
+        "support_overlap": 0.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "Where is Helios Bio based and what does it do?",
+        "type": "simple",
+        "unanswerable": false,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": false,
+        "support_overlap": 0.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "How much is Quorum raising?",
+        "type": "simple",
+        "unanswerable": false,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": false,
+        "support_overlap": 0.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "Who should we talk to about it?",
+        "type": "follow_up",
+        "unanswerable": false,
+        "abstained": false,
+        "n_claims": 2,
+        "n_supported": 2,
+        "answer_correct": false,
+        "support_overlap": 0.3333333333333333,
+        "conflict_handled": null,
+        "follow_up_ok": true
+      },
+      {
+        "question": "What does Tessera do?",
+        "type": "simple",
+        "unanswerable": false,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": false,
+        "support_overlap": 0.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "Who founded Tessera?",
+        "type": "simple",
+        "unanswerable": false,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": false,
+        "support_overlap": 0.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "How many customers does Tessera have in total?",
+        "type": "multi_hop",
+        "unanswerable": false,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": false,
+        "support_overlap": 0.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "When did Tessera close its Series B?",
+        "type": "conflict",
+        "unanswerable": false,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": false,
+        "support_overlap": 0.0,
+        "conflict_handled": false,
+        "follow_up_ok": null
+      },
+      {
+        "question": "How big was Tessera's Series B and who led it?",
+        "type": "simple",
+        "unanswerable": false,
+        "abstained": false,
+        "n_claims": 2,
+        "n_supported": 2,
+        "answer_correct": true,
+        "support_overlap": 1.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "What is Tessera's ARR?",
+        "type": "simple",
+        "unanswerable": false,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": false,
+        "support_overlap": 0.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "What is Tessera's valuation / post-money?",
+        "type": "unanswerable",
+        "unanswerable": true,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": true,
+        "support_overlap": null,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "What does Kestrel do?",
+        "type": "simple",
+        "unanswerable": false,
+        "abstained": false,
+        "n_claims": 1,
+        "n_supported": 1,
+        "answer_correct": true,
+        "support_overlap": 0.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "Who founded Kestrel?",
+        "type": "simple",
+        "unanswerable": false,
+        "abstained": false,
+        "n_claims": 1,
+        "n_supported": 1,
+        "answer_correct": true,
+        "support_overlap": 0.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "How many customers does Kestrel have?",
+        "type": "temporal",
+        "unanswerable": false,
+        "abstained": false,
+        "n_claims": 1,
+        "n_supported": 1,
+        "answer_correct": false,
+        "support_overlap": 0.5,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "Is Priya Shah (Kestrel) the same person as Dr. Priya Nair (Helio Health)?",
+        "type": "false_merge",
+        "unanswerable": false,
+        "abstained": false,
+        "n_claims": 5,
+        "n_supported": 5,
+        "answer_correct": true,
+        "support_overlap": 0.6666666666666666,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "What is Kestrel's ARR?",
+        "type": "unanswerable",
+        "unanswerable": true,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": true,
+        "support_overlap": null,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "What is Helio Health's churn rate?",
+        "type": "unanswerable",
+        "unanswerable": true,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": true,
+        "support_overlap": null,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "What are the terms in Nimbus's Series A term sheet?",
+        "type": "simple",
+        "unanswerable": false,
+        "abstained": false,
+        "n_claims": 3,
+        "n_supported": 3,
+        "answer_correct": true,
+        "support_overlap": 0.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "What did the Nimbus customer reference say?",
+        "type": "simple",
+        "unanswerable": false,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": false,
+        "support_overlap": 0.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      },
+      {
+        "question": "Who is leading Tessera's Series B?",
+        "type": "simple",
+        "unanswerable": false,
+        "abstained": true,
+        "n_claims": 0,
+        "n_supported": 0,
+        "answer_correct": false,
+        "support_overlap": 0.0,
+        "conflict_handled": null,
+        "follow_up_ok": null
+      }
+    ]
+  },
+  "ablation": {
+    "hallucination_rate_on": 0.0,
+    "hallucination_rate_off": 0.11764705882352941,
+    "hallucination_rate_delta": 0.11764705882352941
+  },
+  "statistics": {
+    "overall": {
+      "citation_accuracy": {
+        "k": 31,
+        "n": 31,
+        "p": 1.0,
+        "ci95": [
+          0.889744604539564,
+          1.0
+        ]
+      },
+      "hallucination_rate": {
+        "k": 0,
+        "n": 31,
+        "p": 0.0,
+        "ci95": [
+          0.0,
+          0.11025539546043596
+        ]
+      },
+      "abstention_precision": {
+        "k": 6,
+        "n": 22,
+        "p": 0.2727272727272727,
+        "ci95": [
+          0.13150760287989469,
+          0.4815173401240238
+        ]
+      },
+      "abstention_recall": {
+        "k": 6,
+        "n": 6,
+        "p": 1.0,
+        "ci95": [
+          0.6096657120978346,
+          1.0
+        ]
+      },
+      "answer_correctness": {
+        "k": 17,
+        "n": 36,
+        "p": 0.4722222222222222,
+        "ci95": [
+          0.31986041515179053,
+          0.629940619770124
+        ]
+      }
+    },
+    "ablation": {
+      "on": {
+        "k": 0,
+        "n": 31,
+        "p": 0.0,
+        "ci95": [
+          0.0,
+          0.11025539546043596
+        ]
+      },
+      "off": {
+        "k": 6,
+        "n": 51,
+        "p": 0.11764705882352941,
+        "ci95": [
+          0.05505073677918175,
+          0.23380844314322463
+        ]
+      },
+      "delta": 0.11764705882352941
+    }
+  }
+}

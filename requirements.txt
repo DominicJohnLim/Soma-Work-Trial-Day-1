@@ -1,0 +1,7 @@
+# Core deps for the grounded-QA pipeline. Kept minimal — each line earns its place.
+openai>=1.40          # OpenRouter is OpenAI-compatible; we point this client at it
+python-dotenv>=1.0    # load OPENROUTER_API_KEY from .env
+rank-bm25>=0.2        # keyword retrieval (no API key, good for a small corpus)
+rapidfuzz>=3.0        # fuzzy string matching for entity alias linking
+pytest>=8.0           # tests for the deterministic layers
+streamlit>=1.38       # the tiny demo UI for the Loom walkthrough
